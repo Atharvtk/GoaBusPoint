@@ -38,22 +38,23 @@ const createStopMarkerIcon = () => L.divIcon({
   popupAnchor: [0, -34]
 });
 
-function MapBoundsAdjuster({ position, stopPosition }) {
+function MapBoundsAdjuster({ position, stopCoord }) {
   const map = useMap();
   const hasFittedRef = useRef(false);
 
   useEffect(() => {
-    if (!position || !stopPosition) return;
-    if (hasFittedRef.current) return;
+    if (!position || !stopCoord || hasFittedRef.current) return;
 
-    const bounds = L.latLngBounds(
-      [position.latitude, position.longitude],
-      [stopPosition.latitude, stopPosition.longitude]
-    ).pad(0.3);
+    const uLat = position.latitude;
+    const uLng = position.longitude;
+    const [sLat, sLng] = stopCoord;
 
-    map.fitBounds(bounds, { animate: true, duration: 1.5 });
-    hasFittedRef.current = true;
-  }, [position, stopPosition, map]);
+    if (typeof uLat === 'number' && typeof sLat === 'number') {
+      const bounds = L.latLngBounds([uLat, uLng], [sLat, sLng]).pad(0.25);
+      map.fitBounds(bounds, { animate: true, maxZoom: 15 });
+      hasFittedRef.current = true;
+    }
+  }, [position, stopCoord, map]);
 
   return null;
 }
@@ -77,9 +78,11 @@ export default function MapView({ stop }) {
 
   const distanceAway = useMemo(() => {
     if (!userPosition || !hasVerifiedCoords) return null;
-    const dist = haversineMeters(userPosition, stopPosition);
-    return dist;
-  }, [userPosition, hasVerifiedCoords, stopPosition]);
+    return haversineMeters(
+      [userPosition.latitude, userPosition.longitude],
+      [stopData.latitude, stopData.longitude]
+    );
+  }, [userPosition, hasVerifiedCoords, stopData]);
 
   // Request user location on mount
   useEffect(() => {
