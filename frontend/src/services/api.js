@@ -24,13 +24,13 @@ function transformStop(stop) {
 
 function transformRouteStops(rows) {
   return rows.map(row => ({
-    id: row.stop_id,
-    name: row.stop_name,
-    aliases: [],
-    landmarks: [],
+    id: row.stop_id || row.id,
+    name: row.stop_name || row.name,
+    aliases: row.aliases || [],
+    landmarks: row.landmarks || [],
     latitude: row.latitude,
     longitude: row.longitude,
-    sequence: row.sequence_no,
+    sequence: row.sequence_no || row.sequence,
     coordinate_status: row.coordinate_status
   }));
 }
@@ -96,13 +96,13 @@ export async function searchStopsApi(query) {
   const results = await fetchWithFallback(url, fallback);
 
   return results.map(r => ({
-    id: r.stop_id,
-    name: r.stop_name,
-    aliases: [],
-    landmarks: [],
+    id: r.stop_id || r.id,
+    name: r.stop_name || r.name,
+    aliases: r.aliases || [],
+    landmarks: r.landmarks || [],
     latitude: r.latitude,
     longitude: r.longitude,
-    sequence: r.sequence_no,
+    sequence: r.sequence_no || r.sequence,
     coordinate_status: r.coordinate_status
   }));
 }
@@ -126,8 +126,8 @@ export async function getStopById(id) {
 
   // Transform MySQL response to frontend format
   return {
-    id: result.stop_id,
-    name: result.stop_name,
+    id: result.stop_id || result.id,
+    name: result.stop_name || result.name,
     aliases: result.aliases?.map(a => ({
       local_name: a.local_name,
       language_or_type: a.language_or_type,
