@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState, useRef } from 'react';
-import { MapContainer, TileLayer, Polyline, Marker, Popup, CircleMarker, useMap } from 'react-leaflet';
+import { useEffect, useMemo, useState } from 'react';
+import { MapContainer, TileLayer, Polyline, Marker, Popup, ZoomControl, useMap } from 'react-leaflet';
 import L from 'leaflet';
-import { Locate, MapPin, Play, Pause, AlertCircle, Navigation, CheckCheck } from 'lucide-react';
+import { Locate, MapPin, Play, Square, Navigation, Crosshair } from 'lucide-react';
 import { useBusTracking } from '../hooks/useBusTracking';
 import { analyseRoute, formatDistance } from '../utils/geo';
 import { stops } from '../data/stops';
@@ -9,38 +9,36 @@ import './RouteTrackerMap.css';
 
 const orderedStops = stops.slice().sort((a, b) => a.sequence - b.sequence);
 
-// User position marker with pulsing animation
+// High-visibility Royal Blue user position marker (similar to prototype 1)
 const UserPositionMarker = ({ position }) => {
   if (!position) return null;
 
+  const isSim = Boolean(position.simulated);
   const iconHtml = `
-    <div class="user-marker-wrapper">
-      <div class="pulse-marker">
-        <div class="pulse-ring"></div>
-        <div class="pulse-ring" style="animation-delay: 0.5s;"></div>
-        <div class="pulse-core"></div>
-      </div>
-      ${position.simulated ? '<span class="sim-badge">DEMO</span>' : ''}
+    <div class="user-beacon">
+      <div class="beacon-pulse"></div>
+      <div class="beacon-dot"></div>
+      <span class="beacon-label">${isSim ? 'BUS' : 'YOU'}</span>
     </div>
   `;
 
   return (
     <Marker
       position={[position.latitude, position.longitude]}
+      zIndexOffset={1000}
       icon={L.divIcon({
-        className: 'user-position-marker',
+        className: 'user-beacon-wrapper',
         html: iconHtml,
-        iconSize: [40, 40],
-        iconAnchor: [20, 20]
+        iconSize: [36, 36],
+        iconAnchor: [18, 18],
+        popupAnchor: [0, -18]
       })}
     >
       <Popup>
         <div className="user-popup">
-          <strong>Your Position</strong>
+          <strong>{isSim ? 'Demo Passenger / Bus' : 'Your Live Location'}</strong>
           <br />
-          <small>
-            {position.simulated ? 'Demo Simulation' : `Accuracy: ~${Math.round(position.accuracy || 0)}m`}
-          </small>
+          <small>{isSim ? 'Simulating trip along route' : `GPS Accuracy: ~${Math.round(position.accuracy || 10)}m`}</small>
         </div>
       </Popup>
     </Marker>
@@ -49,16 +47,11 @@ const UserPositionMarker = ({ position }) => {
 
 // Numbered stop marker
 const StopMarker = ({ stop, isPassed, isNext, onClick }) => {
-  const numberColor = isPassed ? '#087f62' : isNext ? '#12a47a' : '#64877a';
-  const numberBg = isPassed ? '#eaf5ef' : isNext ? '#eaf5ef' : '#f0f5f2';
-  const extraClass = isPassed ? 'passed' : isNext ? 'next' : '';
+  const markerClass = isPassed ? 'passed' : isNext ? 'next' : '';
 
   const iconHtml = `
-    <div
-      class="stop-marker-inner ${extraClass}"
-      style="background: ${numberBg}; border-color: ${numberColor}; color: ${numberColor};"
-    >
-      ${stop.sequence}
+    <div class="stop-pin ${markerClass}">
+      <span class="stop-num">${stop.sequence}</span>
     </div>
   `;
 
@@ -66,24 +59,24 @@ const StopMarker = ({ stop, isPassed, isNext, onClick }) => {
     <Marker
       position={[stop.latitude, stop.longitude]}
       icon={L.divIcon({
-        className: 'stop-marker',
+        className: 'stop-pin-wrapper',
         html: iconHtml,
-        iconSize: [32, 32],
-        iconAnchor: [16, 16],
-        popupAnchor: [0, -16]
+        iconSize: [28, 28],
+        iconAnchor: [14, 14],
+        popupAnchor: [0, -14]
       })}
-      onClick={onClick}
+      eventHandlers={{ click: onClick }}
     >
       <Popup>
         <div className="stop-popup">
           <h4>{stop.name}</h4>
           <p className="stop-sequence">Stop #{stop.sequence} of 26</p>
-          {stop.landmarks?.length && (
+          {stop.landmarks?.length ? (
             <p className="stop-landmarks">
               <MapPin size={12} />
               Nearby: {stop.landmarks.join(', ')}
             </p>
-          )}
+          ) : null}
         </div>
       </Popup>
     </Marker>
@@ -100,19 +93,17 @@ const NextStopCard = ({ nextStop, distance, arrivingNow, isActive }) => {
         <span className="label">NEXT STOP</span>
         {arrivingNow && (
           <span className="arriving-badge">
-            <AlertCircle size={14} />
-            Arriving Now!
+            🚨 Arriving Now!
           </span>
         )}
       </div>
       <h3 className="stop-name">{nextStop.name}</h3>
       <p className="distance">
         <Navigation size={14} />
-        {distance} away
+        {distance ? `${distance} away` : 'Approaching...'}
       </p>
       {arrivingNow && (
         <div className="arriving-alert">
-          <AlertCircle size={14} />
           <span>Please get ready to alight</span>
         </div>
       )}
@@ -120,15 +111,16 @@ const NextStopCard = ({ nextStop, distance, arrivingNow, isActive }) => {
   );
 };
 
-// Map recenter control
-const RecenterControl = ({ position, isTracking }) => {
+// Map Pan Controller - DOES NOT CHANGE ZOOM LEVEL
+const RecenterControl = ({ position, isTracking, autoFollow }) => {
   const map = useMap();
 
   useEffect(() => {
-    if (position && isTracking) {
-      map.flyTo([position.latitude, position.longitude], 15, { duration: 1 });
+    if (position && isTracking && autoFollow) {
+      // Pan smoothly - preserves user's chosen zoom level completely!
+      map.panTo([position.latitude, position.longitude], { animate: true, duration: 0.6 });
     }
-  }, [position, map, isTracking]);
+  }, [position, isTracking, autoFollow, map]);
 
   return null;
 };
@@ -139,16 +131,17 @@ export default function RouteTrackerMap() {
     isLiveGps,
     isSimulating,
     gpsError,
-    orderedStops,
     startLiveGps,
     startSimulation,
     stopTracking,
     getStatus
   } = useBusTracking();
 
-  const [mapCenter, setMapCenter] = useState([15.666, 73.832]);
-  const [mapZoom, setMapZoom] = useState(12);
+  // Initial center showing entire North Goa route at zoom 11
+  const [mapCenter] = useState([15.655, 73.851]);
+  const [mapZoom] = useState(11);
   const [selectedStop, setSelectedStop] = useState(null);
+  const [autoFollow, setAutoFollow] = useState(true);
 
   const routeAnalysis = useMemo(() =>
     analyseRoute(userPosition, orderedStops),
@@ -156,13 +149,7 @@ export default function RouteTrackerMap() {
   );
 
   const { passedStops, nextStop, arrivingNow, distances } = routeAnalysis;
-
   const status = getStatus();
-
-  const handleMapClick = (e) => {
-    setMapCenter(e.latlng);
-    setSelectedStop(null);
-  };
 
   const handleStopClick = (stop) => {
     setSelectedStop(stop);
@@ -180,7 +167,7 @@ export default function RouteTrackerMap() {
           <span className="section-eyebrow">LIVE ROUTE TRACKER</span>
           <h2>Mapusa ↔ Casarvarnem</h2>
           <p className="map-subtitle">
-            26 stops · {formatDistance(routeAnalysis.totalRouteDistance)} total
+            26 stops · {formatDistance(routeAnalysis.totalRouteDistance)} along road
           </p>
         </div>
         <div className="tracking-status">
@@ -195,27 +182,27 @@ export default function RouteTrackerMap() {
         <MapContainer
           center={mapCenter}
           zoom={mapZoom}
+          zoomControl={false}
           scrollWheelZoom={true}
           className="leaflet-map"
-          onClick={handleMapClick}
         >
+          <ZoomControl position="topright" />
           <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
 
-          {/* Route polyline */}
+          {/* Route polyline strictly along highway */}
           <Polyline
             positions={routeCoordinates}
             color="#087f62"
-            weight={4}
-            opacity={0.7}
-            className="route-polyline"
+            weight={5}
+            opacity={0.85}
           />
 
           {/* Stop markers */}
           {orderedStops.map(stop => {
-            const isPassed = passedStops.some(s => s.id === stop.id);
+            const isPassed = passedStops?.some(s => s.id === stop.id);
             const isNext = nextStop?.id === stop.id;
             return (
               <StopMarker
@@ -228,29 +215,24 @@ export default function RouteTrackerMap() {
             );
           })}
 
-          {/* User position marker */}
+          {/* User / Simulated Bus Position Marker */}
           <UserPositionMarker position={userPosition} />
 
-          {/* Recenter control */}
-          <RecenterControl position={userPosition} isTracking={isLiveGps || isSimulating} />
+          {/* Smooth pan controller that DOES NOT reset zoom */}
+          <RecenterControl
+            position={userPosition}
+            isTracking={isLiveGps || isSimulating}
+            autoFollow={autoFollow}
+          />
         </MapContainer>
 
         {/* Floating Next Stop Card */}
         <NextStopCard
           nextStop={nextStop}
-          distance={nextStop ? distances.find(d => d.stopId === nextStop.id)?.formatted : '—'}
+          distance={nextStop ? distances.find(d => d.stopId === nextStop.id)?.formatted : ''}
           arrivingNow={arrivingNow}
           isActive={isLiveGps || isSimulating}
         />
-
-        {/* GPS Error overlay */}
-        {gpsError && (
-          <div className="gps-error-overlay">
-            <AlertCircle size={20} />
-            <span>{gpsError}</span>
-            <button className="dismiss-error" onClick={stopTracking}>Dismiss</button>
-          </div>
-        )}
 
         {/* Controls Bar */}
         <div className="map-controls-bar">
@@ -259,18 +241,38 @@ export default function RouteTrackerMap() {
             onClick={isLiveGps ? stopTracking : startLiveGps}
             disabled={isSimulating}
           >
-            <Locate size={18} />
+            <Locate size={16} />
             <span>{isLiveGps ? 'Stop Live GPS' : 'Enable Live GPS'}</span>
           </button>
+
           <button
             className={`control-btn ${isSimulating ? 'active' : ''}`}
             onClick={isSimulating ? stopTracking : startSimulation}
             disabled={isLiveGps}
           >
-            <Play size={18} />
-            <span>{isSimulating ? 'Stop Simulation' : 'Simulate Trip'}</span>
+            {isSimulating ? <Square size={16} /> : <Play size={16} />}
+            <span>{isSimulating ? 'Stop Demo' : 'Simulate Trip'}</span>
           </button>
+
+          {(isLiveGps || isSimulating) && (
+            <button
+              className={`control-btn auto-follow-btn ${autoFollow ? 'active' : ''}`}
+              onClick={() => setAutoFollow(prev => !prev)}
+              title={autoFollow ? 'Auto-follow is ON (click to freeze view)' : 'Auto-follow is OFF (click to follow bus)'}
+            >
+              <Crosshair size={16} />
+              <span>{autoFollow ? 'Auto-pan: ON' : 'Auto-pan: OFF'}</span>
+            </button>
+          )}
         </div>
+
+        {/* GPS Error Notification */}
+        {gpsError && (
+          <div className="gps-error-overlay">
+            <span>{gpsError}</span>
+            <button className="dismiss-error" onClick={stopTracking}>Dismiss</button>
+          </div>
+        )}
       </div>
 
       {/* Selected stop info panel */}
@@ -278,21 +280,19 @@ export default function RouteTrackerMap() {
         <div className="selected-stop-panel">
           <div className="panel-header">
             <h3>Stop Details</h3>
-            <button className="close-panel" onClick={() => setSelectedStop(null)}>
-              ×
-            </button>
+            <button className="close-panel" onClick={() => setSelectedStop(null)}>×</button>
           </div>
           <div className="panel-content">
             <h4>{selectedStop.name}</h4>
             <p className="sequence">Stop #{selectedStop.sequence} of 26</p>
-            {selectedStop.landmarks?.length && (
+            {selectedStop.landmarks?.length ? (
               <div className="landmarks">
                 <MapPin size={14} />
-                <span>Landmarks: {selectedStop.landmarks.join(', ')}</span>
+                <span>Nearby: {selectedStop.landmarks.join(', ')}</span>
               </div>
-            )}
+            ) : null}
             <div className="coordinates">
-              <small>Coordinates: {selectedStop.latitude.toFixed(6)}, {selectedStop.longitude.toFixed(6)}</small>
+              <small>Verified Road Coordinates: {selectedStop.latitude.toFixed(4)}, {selectedStop.longitude.toFixed(4)}</small>
             </div>
           </div>
         </div>
@@ -313,8 +313,8 @@ export default function RouteTrackerMap() {
           <span>Upcoming stops</span>
         </div>
         <div className="legend-item">
-          <div className="legend-user" />
-          <span>Your position</span>
+          <div className="legend-beacon" />
+          <span>Your / Bus position</span>
         </div>
       </div>
     </section>
