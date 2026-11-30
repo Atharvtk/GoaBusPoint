@@ -1,0 +1,18 @@
+{
+  "short_name": "GoaBusPoint",
+  "name": "GoaBusPoint Transit Navigator",
+  "description": "Local bus stop finder and live route tracker for North Goa",
+  "start_url": "/",
+  "background_color": "#f7faf8",
+  "theme_color": "#087f62",
+  "display": "standalone",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
