@@ -124,7 +124,7 @@ export default function MapView({ stop }) {
         <div>
           <h2>Find it on the map</h2>
           <p>{stop.name}</p>
-          {hasVerifiedCoords && userPosition && (
+          {hasVerifiedCoords && userPosition && typeof distanceAway === 'number' && !isNaN(distanceAway) && (
             <p className="distance-note">
               You are {formatDistance(distanceAway)} from this stop
             </p>

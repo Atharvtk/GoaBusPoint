@@ -7,15 +7,19 @@ const EARTH_RADIUS_METERS = 6371000;
 
 /**
  * Calculate the great-circle distance between two coordinates using the Haversine formula.
- * @param {Object} coord1 - { latitude, longitude }
- * @param {Object} coord2 - { latitude, longitude }
+ * Handles both object { latitude, longitude } and array [lat, lon] inputs.
+ * @param {Object|Array} coord1 - { latitude, longitude } or [lat, lon]
+ * @param {Object|Array} coord2 - { latitude, longitude } or [lat, lon]
  * @returns {number} Distance in meters
  */
 export function haversineMeters(coord1, coord2) {
-  const lat1 = coord1.latitude * Math.PI / 180;
-  const lat2 = coord2.latitude * Math.PI / 180;
-  const deltaLat = (coord2.latitude - coord1.latitude) * Math.PI / 180;
-  const deltaLon = (coord2.longitude - coord1.longitude) * Math.PI / 180;
+  const getLat = c => Array.isArray(c) ? c[0] : (c?.latitude ?? c?.lat ?? 0);
+  const getLng = c => Array.isArray(c) ? c[1] : (c?.longitude ?? c?.lng ?? c?.lon ?? 0);
+
+  const lat1 = getLat(coord1) * Math.PI / 180;
+  const lat2 = getLat(coord2) * Math.PI / 180;
+  const deltaLat = (getLat(coord2) - getLat(coord1)) * Math.PI / 180;
+  const deltaLon = (getLng(coord2) - getLng(coord1)) * Math.PI / 180;
 
   const a = Math.sin(deltaLat / 2) ** 2 +
     Math.cos(lat1) * Math.cos(lat2) * Math.sin(deltaLon / 2) ** 2;
@@ -41,12 +45,15 @@ export function formatDistance(meters) {
  * Returns the distance along the segment and the projected point.
  */
 function projectPointToSegment(point, segStart, segEnd) {
-  const lat1 = segStart.latitude;
-  const lon1 = segStart.longitude;
-  const lat2 = segEnd.latitude;
-  const lon2 = segEnd.longitude;
-  const latP = point.latitude;
-  const lonP = point.longitude;
+  const getLat = c => Array.isArray(c) ? c[0] : (c?.latitude ?? c?.lat ?? 0);
+  const getLng = c => Array.isArray(c) ? c[1] : (c?.longitude ?? c?.lng ?? c?.lon ?? 0);
+
+  const lat1 = getLat(segStart);
+  const lon1 = getLng(segStart);
+  const lat2 = getLat(segEnd);
+  const lon2 = getLng(segEnd);
+  const latP = getLat(point);
+  const lonP = getLng(point);
 
   // Convert to local flat approximation (works for small distances)
   const R = 111320; // meters per degree latitude
