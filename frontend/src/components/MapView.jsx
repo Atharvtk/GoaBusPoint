@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, useRef } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
-import { ExternalLink, MapPin, CheckCheck } from 'lucide-react';
+import { ExternalLink, MapPin, CheckCheck, LocateFixed } from 'lucide-react';
 import { stops } from '../data/stops';
+import { haversineMeters, formatDistance } from '../utils/geo';
 
 const markerIcon = new L.Icon({
   iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
@@ -14,18 +15,53 @@ const markerIcon = new L.Icon({
   shadowSize: [41, 41]
 });
 
-function Recenter({ position }) {
+// Royal blue pulsing user position marker
+const createUserMarkerIcon = () => L.divIcon({
+  className: 'user-pulse-marker-wrapper',
+  html: `
+    <div class="user-pulse-marker">
+      <div class="beacon-dot"></div>
+      <div class="beacon-pulse"></div>
+    </div>
+  `,
+  iconSize: [36, 36],
+  iconAnchor: [18, 18],
+  popupAnchor: [0, -18]
+});
+
+// Green stop marker icon
+const createStopMarkerIcon = () => L.divIcon({
+  className: 'stop-location-marker',
+  html: `<div class="stop-location-pin"><MapPin /></div>`,
+  iconSize: [32, 41],
+  iconAnchor: [16, 41],
+  popupAnchor: [0, -34]
+});
+
+function MapBoundsAdjuster({ position, stopPosition }) {
   const map = useMap();
+  const hasFittedRef = useRef(false);
+
   useEffect(() => {
-    if (position) map.flyTo(position, 15, { duration: 1.1 });
-  }, [position, map]);
+    if (!position || !stopPosition) return;
+    if (hasFittedRef.current) return;
+
+    const bounds = L.latLngBounds(
+      [position.latitude, position.longitude],
+      [stopPosition.latitude, stopPosition.longitude]
+    ).pad(0.3);
+
+    map.fitBounds(bounds, { animate: true, duration: 1.5 });
+    hasFittedRef.current = true;
+  }, [position, stopPosition, map]);
+
   return null;
 }
 
 export default function MapView({ stop }) {
-  const [position, setPosition] = useState(null);
-  const [status, setStatus] = useState('idle');
-  const [message, setMessage] = useState('');
+  const [userPosition, setUserPosition] = useState(null);
+  const [gpsStatus, setGpsStatus] = useState('asking');
+  const [watchId, setWatchId] = useState(null);
 
   // Get verified coordinates from our stops data
   const stopData = useMemo(() =>
@@ -34,51 +70,49 @@ export default function MapView({ stop }) {
   );
 
   const hasVerifiedCoords = stopData && stopData.latitude && stopData.longitude;
-  const verifiedPosition = hasVerifiedCoords ? [stopData.latitude, stopData.longitude] : null;
-  const defaultCenter = useMemo(() => [15.5937, 73.8141], []);
+  const stopPosition = hasVerifiedCoords
+    ? [stopData.latitude, stopData.longitude]
+    : null;
+  const defaultCenter = [15.5937, 73.8141];
 
-  // Initialize with verified coordinates if available
+  const distanceAway = useMemo(() => {
+    if (!userPosition || !hasVerifiedCoords) return null;
+    const dist = haversineMeters(userPosition, stopPosition);
+    return dist;
+  }, [userPosition, hasVerifiedCoords, stopPosition]);
+
+  // Request user location on mount
   useEffect(() => {
-    if (hasVerifiedCoords) {
-      setPosition(verifiedPosition);
-      setStatus('found');
-      setMessage('Verified bus stop coordinate from route data.');
-    } else {
-      setPosition(null);
-      setStatus('idle');
-      setMessage('Select "Locate this stop" to look up its approximate place location.');
+    if (!navigator.geolocation) {
+      setGpsStatus('unavailable');
+      return;
     }
-  }, [stop.id, hasVerifiedCoords, verifiedPosition]);
 
-  async function locate() {
-    if (hasVerifiedCoords) return; // Already have verified coords
+    const handleSuccess = (pos) => {
+      setUserPosition({
+        latitude: pos.coords.latitude,
+        longitude: pos.coords.longitude,
+        accuracy: pos.coords.accuracy
+      });
+      setGpsStatus('active');
+    };
 
-    setStatus('loading');
-    setMessage('Looking up the place name…');
-    setPosition(null);
+    const handleError = (err) => {
+      setGpsStatus('denied');
+    };
 
-    try {
-      const q = encodeURIComponent(`${stop.name}, Goa, India`);
-      const response = await fetch(
-        `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=${q}`,
-        { headers: { 'Accept': 'application/json' } }
-      );
-      if (!response.ok) throw new Error('Place lookup is temporarily unavailable.');
-      const data = await response.json();
-      if (!data.length) {
-        setStatus('not-found');
-        setMessage('No reliable place match was returned. The map is available, but this stop needs a confirmed location.');
-        return;
-      }
-      const p = [Number(data[0].lat), Number(data[0].lon)];
-      setPosition(p);
-      setStatus('found');
-      setMessage('Approximate place-name match. This is not a verified bus boarding coordinate.');
-    } catch (e) {
-      setStatus('error');
-      setMessage('Could not contact the map place-search service. Check your internet connection and try again.');
-    }
-  }
+    // Use watchPosition for live updates
+    const id = navigator.geolocation.watchPosition(handleSuccess, handleError, {
+      enableHighAccuracy: true,
+      maximumAge: 30000,
+      timeout: 10000
+    });
+    setWatchId(id);
+
+    return () => {
+      if (id) navigator.geolocation.clearWatch(id);
+    };
+  }, []);
 
   return (
     <section className="map-card">
@@ -87,6 +121,11 @@ export default function MapView({ stop }) {
         <div>
           <h2>Find it on the map</h2>
           <p>{stop.name}</p>
+          {hasVerifiedCoords && userPosition && (
+            <p className="distance-note">
+              You are {formatDistance(distanceAway)} from this stop
+            </p>
+          )}
         </div>
         <span className="map-icon"><MapPin size={21} /></span>
       </div>
@@ -98,60 +137,85 @@ export default function MapView({ stop }) {
         </div>
       )}
 
+      {gpsStatus === 'active' && userPosition && !hasVerifiedCoords && (
+        <div className="user-location-badge">
+          <LocateFixed size={14} />
+          <span>Your live location enabled</span>
+        </div>
+      )}
+
+      {gpsStatus === 'denied' && (
+        <div className="gps-denied-note">
+          <p>Location access denied. Enable GPS in your browser settings to see your position.</p>
+        </div>
+      )}
+
+      {gpsStatus === 'unavailable' && (
+        <div className="gps-unavailable-note">
+          <p>Your browser does not support geolocation.</p>
+        </div>
+      )}
+
       <div className="map-frame">
-        <MapContainer center={position || defaultCenter} zoom={position ? 15 : 10} scrollWheelZoom={true} className="leaflet-map">
+        <MapContainer
+          center={stopPosition || defaultCenter}
+          zoom={stopPosition ? 16 : 10}
+          scrollWheelZoom={true}
+          className="leaflet-map"
+        >
           <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
-          {position && (
+
+          {/* Stop Pin - Green pin at verified stop coordinates */}
+          {stopPosition && (
+            <Marker position={stopPosition} icon={markerIcon}>
+              <Popup>
+                <strong>{stop.name}</strong>
+                <br />
+                <span className="verified-popup">Verified route coordinate</span>
+              </Popup>
+            </Marker>
+          )}
+
+          {/* User Position Pin - Royal Blue pulsing marker */}
+          {userPosition && (
             <>
-              <Recenter position={position} />
-              <Marker position={position} icon={markerIcon}>
+              <Marker
+                position={[userPosition.latitude, userPosition.longitude]}
+                icon={createUserMarkerIcon()}
+              >
                 <Popup>
-                  <strong>{stop.name}</strong>
-                  <br />
-                  {hasVerifiedCoords ? (
-                    <span className="verified-popup">Verified route coordinate</span>
-                  ) : (
-                    <span>Approximate place-name match</span>
-                  )}
+                  <div className="user-popup">
+                    <strong>{gpsStatus === 'active' ? 'Your Live Location' : 'Your Approximate Location'}</strong>
+                    <br />
+                    <small>{userPosition.accuracy ? `~${Math.round(userPosition.accuracy)}m accuracy` : 'GPS tracking'}</small>
+                  </div>
                 </Popup>
               </Marker>
+              <MapBoundsAdjuster position={userPosition} stopPosition={stopPosition} />
             </>
           )}
         </MapContainer>
-
-        {!position && (status === 'idle' || status === 'loading') && (
-          <div className="map-empty">
-            <span><MapPin size={24} /></span>
-            <strong>{status === 'loading' ? 'Locating place…' : 'Map ready'}</strong>
-            <small>Use the button below to look up this stop.</small>
-          </div>
-        )}
       </div>
 
       <div className="map-actions">
-        {!hasVerifiedCoords && (
-          <button className="primary-button" onClick={locate} disabled={status === 'loading'}>
-            <MapPin size={17} />
-            {status === 'loading' ? 'Locating…' : 'Locate this stop'}
-          </button>
-        )}
-        {position && (
-          <a
-            className="text-link"
-            href={`https://www.openstreetmap.org/?mlat=${position[0]}&mlon=${position[1]}#map=16/${position[0]}/${position[1]}`}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Open map <ExternalLink size={14} />
-          </a>
-        )}
+        <a
+          className="primary-button"
+          href={`https://www.openstreetmap.org/?mlat=${stopPosition[0]}&mlon=${stopPosition[1]}#map=16/${stopPosition[0]}/${stopPosition[1]}`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <ExternalLink size={17} />
+          Open on OpenStreetMap
+        </a>
       </div>
 
-      <p className={`map-note ${status === 'found' ? 'note-success' : ''} ${hasVerifiedCoords ? 'note-verified' : ''}`} role="status">
-        {message}
+      <p className="map-note note-success" role="status">
+        {hasVerifiedCoords
+          ? 'Using verified route coordinate from field data.'
+          : 'This stop needs a confirmed location.'}
       </p>
     </section>
   );

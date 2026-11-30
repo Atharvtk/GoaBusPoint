@@ -4,6 +4,23 @@
 /* MapView verified badge */
 .verified-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:#eaf5ef;border:1px solid #d1efe3;border-radius:20px;font-size:11px;font-weight:600;color:#087f62;margin:8px 0 12px}.verified-badge svg{flex-shrink:0}.map-note.note-verified{color:#5c8a73;font-weight:500}.verified-popup{color:#087f62;font-size:11px;font-weight:600}
 
+/* User live location status badge in MapView */
+.user-location-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:#eaf5ef;border:1px solid #d1efe3;border-radius:20px;font-size:11px;font-weight:600;color:#087f62;margin:6px 0 10px}.user-location-badge svg{flex-shrink:0}
+
+/* GPS denied/unavailable messages */
+.gps-denied-note,.gps-unavailable-note{padding:12px 16px;background:#fff8e9;border:1px solid #f2e5c8;border-radius:12px;color:#a17a2f;font-size:12px;line-height:1.6;margin:10px 0}.gps-denied-note p,.gps-unavailable-note p{margin:0}
+
+/* User position pulse marker (Royal Blue - z-index 1000 for visibility) */
+.user-pulse-marker{width:36px;height:36px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1000}.beacon-dot{width:18px;height:18px;background:#2563eb;border:3px solid #ffffff;border-radius:50%;box-shadow:0 0 10px rgba(37, 99, 235, 0.7);z-index:2}.beacon-pulse{width:36px;height:36px;border-radius:50%;background-color:#3b82f6;opacity:0.6;position:absolute;top:0;left:0;animation:beacon-radar 1.6s cubic-bezier(0.2, 0.6, 0.35, 1) infinite}
+
+@keyframes beacon-radar{0%{transform:scale(0.3);opacity:0.9}80%,100%{transform:scale(2.2);opacity:0}}
+
+/* Stop location marker pin (Green) */
+.stop-location-marker{display:flex;align-items:center;justify-content:center}.stop-location-pin{width:28px;height:41px;border-radius:0 0 14px 14px;background:#087f62;display:flex;align-items:center;justify-content:center;color:#ffffff}.stop-location-pin svg{width:20px;height:20px}
+
+/* Distance note in MapView */
+.distance-note{margin-top:4px;padding:4px 8px;background:#f4f8f5;border-radius:6px;font-size:12px;color:#087f62;font-weight:500}
+
 /* RouteTrackerMap global styles (for any overflow) */
 .route-tracker-map{margin-bottom:24px}
 
