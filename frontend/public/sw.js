@@ -1,6 +1,6 @@
 // GoaBusPoint PWA Service Worker
-const CACHE_NAME = 'goabuspoint-v2';
-const TILE_CACHE = 'goabuspoint-tiles-v1';
+const CACHE_NAME = 'goabuspoint-v3';
+const TILE_CACHE = 'goabuspoint-tiles-v2';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -25,7 +25,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
 
   // Cache-first for map tiles to minimize requests and avoid rate limits
-  if (url.hostname.includes('basemaps.cartocdn.com') || url.hostname.includes('tile.openstreetmap.org')) {
+  if (url.hostname.includes('tile.openstreetmap.fr') || url.hostname.includes('arcgisonline.com')) {
     event.respondWith(
       caches.open(TILE_CACHE).then((cache) =>
         cache.match(request).then((cached) => {
