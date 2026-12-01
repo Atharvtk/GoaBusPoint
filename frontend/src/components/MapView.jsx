@@ -167,8 +167,10 @@ export default function MapView({ stop }) {
           className="leaflet-map"
         >
           <TileLayer
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+            url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
+            subdomains="abcd"
+            maxZoom={19}
           />
 
           {/* Stop Pin - Green pin at verified stop coordinates */}
@@ -203,17 +205,28 @@ export default function MapView({ stop }) {
         </MapContainer>
       </div>
 
-      <div className="map-actions">
-        <a
-          className="primary-button"
-          href={`https://www.openstreetmap.org/?mlat=${stopPosition[0]}&mlon=${stopPosition[1]}#map=16/${stopPosition[0]}/${stopPosition[1]}`}
-          target="_blank"
-          rel="noreferrer"
-        >
-          <ExternalLink size={17} />
-          Open on OpenStreetMap
-        </a>
-      </div>
+      {stopPosition && (
+        <div className="map-actions">
+          <a
+            className="primary-button"
+            href={`https://www.google.com/maps/search/?api=1&query=${stopPosition[0]},${stopPosition[1]}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <ExternalLink size={17} />
+            Open in Google Maps
+          </a>
+          <a
+            className="text-link"
+            href={`https://www.openstreetmap.org/?mlat=${stopPosition[0]}&mlon=${stopPosition[1]}#map=16/${stopPosition[0]}/${stopPosition[1]}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <ExternalLink size={14} />
+            OpenStreetMap
+          </a>
+        </div>
+      )}
 
       <p className="map-note note-success" role="status">
         {hasVerifiedCoords
