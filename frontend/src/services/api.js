@@ -23,16 +23,20 @@ function transformStop(stop) {
 }
 
 function transformRouteStops(rows) {
-  return rows.map(row => ({
-    id: row.stop_id || row.id,
-    name: row.stop_name || row.name,
-    aliases: row.aliases || [],
-    landmarks: row.landmarks || [],
-    latitude: row.latitude,
-    longitude: row.longitude,
-    sequence: row.sequence_no || row.sequence,
-    coordinate_status: row.coordinate_status
-  }));
+  return rows.map(row => {
+    const id = row.stop_id || row.id;
+    const localStop = stops.find(s => s.id === id);
+    return {
+      id,
+      name: row.stop_name || row.name,
+      aliases: row.aliases?.length ? row.aliases : (localStop?.aliases || []),
+      landmarks: row.landmarks?.length ? row.landmarks : (localStop?.landmarks || []),
+      latitude: row.latitude ?? localStop?.latitude,
+      longitude: row.longitude ?? localStop?.longitude,
+      sequence: row.sequence_no || row.sequence || localStop?.sequence,
+      coordinate_status: row.coordinate_status || (localStop?.latitude ? 'field_verified' : 'not_collected')
+    };
+  });
 }
 
 // Helper for fetching with offline fallback
@@ -68,17 +72,18 @@ export async function getRouteStops(direction = 'mapusa_to_casarvarnem') {
     return ordered.map((s, i) => ({
       id: s.id,
       name: s.name,
-      aliases: s.aliases,
-      landmarks: [],
+      aliases: s.aliases || [],
+      landmarks: s.landmarks || [],
       latitude: s.latitude,
       longitude: s.longitude,
       sequence: s.sequence,
-      coordinate_status: s.coordinate_status ? 'field_verified' : 'not_collected'
+      coordinate_status: s.latitude && s.longitude ? 'field_verified' : 'not_collected'
     }));
   };
 
   const url = `${API_BASE}/stops/route?direction=${direction}`;
-  return fetchWithFallback(url, fallback);
+  const rows = await fetchWithFallback(url, fallback);
+  return transformRouteStops(rows);
 }
 
 /**
@@ -95,16 +100,32 @@ export async function searchStopsApi(query) {
   const url = `${API_BASE}/stops/search?q=${encodeURIComponent(query.trim())}`;
   const results = await fetchWithFallback(url, fallback);
 
-  return results.map(r => ({
-    id: r.stop_id || r.id,
-    name: r.stop_name || r.name,
-    aliases: r.aliases || [],
-    landmarks: r.landmarks || [],
-    latitude: r.latitude,
-    longitude: r.longitude,
-    sequence: r.sequence_no || r.sequence,
-    coordinate_status: r.coordinate_status
-  }));
+  const normalized = results.map(r => {
+    const id = r.stop_id || r.id;
+    const localStop = stops.find(s => s.id === id);
+    return {
+      id,
+      name: r.stop_name || r.name,
+      aliases: r.aliases?.length ? r.aliases : (localStop?.aliases || []),
+      landmarks: r.landmarks?.length ? r.landmarks : (localStop?.landmarks || []),
+      latitude: r.latitude ?? localStop?.latitude,
+      longitude: r.longitude ?? localStop?.longitude,
+      sequence: r.sequence_no || r.sequence || localStop?.sequence,
+      coordinate_status: r.coordinate_status || (localStop?.latitude ? 'field_verified' : 'not_collected')
+    };
+  });
+
+  // Merge fuzzy/alias matches from local starter dataset if backend tables lack aliases
+  for (const localMatch of searchStops(query)) {
+    if (!normalized.some(s => s.id === localMatch.id)) {
+      normalized.push({
+        ...localMatch,
+        coordinate_status: localMatch.latitude && localMatch.longitude ? 'field_verified' : 'not_collected'
+      });
+    }
+  }
+
+  return normalized;
 }
 
 /**
@@ -116,7 +137,14 @@ export async function searchStopsApi(query) {
 export async function getStopById(id) {
   const fallback = () => {
     const stop = stops.find(s => s.id === id);
-    return stop ? { ...stop, aliases: stop.aliases || [], landmarks: [], coordinate_status: 'field_verified' } : null;
+    return stop
+      ? {
+          ...stop,
+          aliases: stop.aliases || [],
+          landmarks: stop.landmarks || [],
+          coordinate_status: stop.latitude && stop.longitude ? 'field_verified' : 'not_collected'
+        }
+      : null;
   };
 
   const url = `${API_BASE}/stops/${id}`;
@@ -124,22 +152,41 @@ export async function getStopById(id) {
 
   if (!result) return null;
 
-  // Transform MySQL response to frontend format
+  const idNum = Number(result.stop_id || result.id);
+  const localStop = stops.find(s => s.id === idNum);
+
+  const apiAliases = result.aliases?.length
+    ? result.aliases.map(a =>
+        typeof a === 'string'
+          ? a
+          : {
+              local_name: a.local_name,
+              language_or_type: a.language_or_type,
+              verification_status: a.verification_status
+            }
+      )
+    : (localStop?.aliases || []);
+
+  const apiLandmarks = result.landmarks?.length
+    ? result.landmarks.map(l =>
+        typeof l === 'string'
+          ? l
+          : {
+              landmark_name: l.landmark_name,
+              landmark_type: l.landmark_type,
+              relationship_note: l.relationship_note,
+              distance_metres: l.distance_metres,
+              verification_status: l.verification_status
+            }
+      )
+    : (localStop?.landmarks || []);
+
+  // Transform MySQL or local fallback response to frontend format
   return {
-    id: result.stop_id || result.id,
+    id: idNum,
     name: result.stop_name || result.name,
-    aliases: result.aliases?.map(a => ({
-      local_name: a.local_name,
-      language_or_type: a.language_or_type,
-      verification_status: a.verification_status
-    })) || result.aliases || [],
-    landmarks: result.landmarks?.map(l => ({
-      landmark_name: l.landmark_name,
-      landmark_type: l.landmark_type,
-      relationship_note: l.relationship_note,
-      distance_metres: l.distance_metres,
-      verification_status: l.verification_status
-    })) || result.landmarks || [],
+    aliases: apiAliases,
+    landmarks: apiLandmarks,
     boarding_points: result.boarding_points?.map(b => ({
       direction: b.direction,
       description: b.description,

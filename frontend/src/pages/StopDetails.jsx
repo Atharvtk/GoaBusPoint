@@ -103,9 +103,9 @@ export default function StopDetails() {
               </div>
               <div className="alias-chips">
                 {(activeStop.aliases || []).map(a => (
-                  <span className="alias-chip" key={a.local_name || a}>
+                  <span className="alias-chip" key={typeof a === 'object' ? a.local_name : a}>
                     {typeof a === 'object' ? a.local_name : a}
-                    {typeof a === 'object' && a.verification_status !== 'verified' && (
+                    {(typeof a === 'string' || a.verification_status !== 'verified') && (
                       <small>candidate</small>
                     )}
                   </span>
@@ -172,8 +172,9 @@ export default function StopDetails() {
                 <div>
                   <small>Road side</small>
                   <b>
-                    {roadSide?.road_side?.replace('_', ' ')}
-                    {roadSide?.verification_status === 'field_verified' && ' (verified)'}
+                    {roadSide?.road_side
+                      ? `${roadSide.road_side.replace('_', ' ')}${roadSide.verification_status === 'field_verified' ? ' (verified)' : ''}`
+                      : 'Not yet confirmed'}
                   </b>
                 </div>
 
