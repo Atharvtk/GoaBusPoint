@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BadgeCheck, BusFront, MapPin, Search, ShieldAlert } from 'lucide-react';
 import { stops } from '../data/stops';
+import { bambolimRoutes, allBambolimStops, getStopById as getBambolimStopById } from '../data/bambolimRoutes';
 import MapView from '../components/MapView';
 import { usePageTitle } from '../utils/usePageTitle';
 import { getStopById } from '../services/api';
@@ -12,22 +13,60 @@ export default function StopDetails() {
   const [stop, setStop] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Fetch stop details from API
+  // Determine if this is a Bambolim route stop (IDs 101+)
+  const isBambolimStop = stopId >= 100;
+
+  // Fetch stop details
   useEffect(() => {
     setLoading(true);
-    getStopById(stopId)
-      .then(data => {
-        setStop(data);
-        setLoading(false);
-      })
-      .catch(err => {
-        console.error('Failed to load stop from API:', err);
-        setLoading(false);
-      });
-  }, [stopId]);
 
-  // Fallback to local data if API fails or not loaded
-  const activeStop = stop || stops.find(s => s.id === stopId);
+    if (isBambolimStop) {
+      // Local data for Bambolim stops
+      const bambolimStop = getBambolimStopById(stopId);
+      setStop(bambolimStop);
+      setLoading(false);
+    } else {
+      // API for Mapusa stops
+      getStopById(stopId)
+        .then(data => {
+          setStop(data);
+          setLoading(false);
+        })
+        .catch(err => {
+          console.error('Failed to load stop from API:', err);
+          setLoading(false);
+        });
+    }
+  }, [stopId, isBambolimStop]);
+
+  // Fallback to local data
+  const activeStop = stop ||
+    (isBambolimStop ? getBambolimStopById(stopId) : stops.find(s => s.id === stopId));
+
+  // Find previous/next in the appropriate route
+  let previous = null;
+  let next = null;
+  let routeName = 'Mapusa – Casarvarnem route';
+  let routeColor = '#087f62';
+
+  if (isBambolimStop) {
+    // Find which Bambolim route this stop belongs to
+    const routeKeys = ['I1', 'I2', 'Y1', 'Y2'];
+    for (const key of routeKeys) {
+      const route = bambolimRoutes[key];
+      const idx = route.stops.findIndex(s => s.id === stopId);
+      if (idx !== -1) {
+        routeName = route.name;
+        routeColor = route.color;
+        previous = idx > 0 ? route.stops[idx - 1] : null;
+        next = idx < route.stops.length - 1 ? route.stops[idx + 1] : null;
+        break;
+      }
+    }
+  } else {
+    previous = stops.find(s => s.id === activeStop.id - 1);
+    next = stops.find(s => s.id === activeStop.id + 1);
+  }
 
   usePageTitle(activeStop ? activeStop.name : 'Stop not found');
 
@@ -43,10 +82,7 @@ export default function StopDetails() {
     );
   }
 
-  const previous = stops.find(s => s.id === activeStop.id - 1);
-  const next = stops.find(s => s.id === activeStop.id + 1);
-
-  // Calculate boarding info from API data
+  // Calculate boarding info from API data (for Mapusa stops)
   const boardingPoints = activeStop.boarding_points || [];
   const isBoardedVerified = boardingPoints.some(b => b.verification_status === 'field_verified');
   const roadSide = boardingPoints.length > 0
@@ -63,23 +99,25 @@ export default function StopDetails() {
 
       <div className="stop-page-grid">
         <div className="stop-main-column">
-          <section className="detail-card">
+          <section className="detail-card" style={{ borderColor: routeColor }}>
             <div className="detail-topline">
-              <span className="section-eyebrow">
-                ROUTE STOP {activeStop.id} OF 26
+              <span className="section-eyebrow" style={{ color: routeColor }}>
+                {isBambolimStop
+                  ? `ROUTE STOP ${activeStop.sequence} OF ${activeStop.totalStops || '?'}` : `ROUTE STOP ${activeStop.id} OF 26`
+                }
                 {loading && <span className="loading-dots">…</span>}
               </span>
-              <span className="candidate-pill">
-                <span />
+              <span className="candidate-pill" style={{ background: routeColor + '20', color: routeColor, borderColor: routeColor }}>
+                <span style={{ background: routeColor }} />
                 {loading ? 'Loading...' : activeStop.coordinate_status === 'field_verified' ? 'Verified' : 'Research needed'}
               </span>
             </div>
 
             <h1>{activeStop.name}</h1>
-            <p className="subheading">Mapusa – Casarvarnem route</p>
+            <p className="subheading" style={{ color: routeColor }}>{routeName}</p>
 
             {activeStop.coordinate_status === 'field_verified' ? (
-              <div className="verification-note">
+              <div className="verification-note" style={{ background: routeColor + '10', borderColor: routeColor, color: routeColor }}>
                 <BadgeCheck size={17} />
                 <span>Coordinates verified from field work. Please confirm boarding details during your visit.</span>
               </div>
@@ -191,7 +229,7 @@ export default function StopDetails() {
               </div>
             </div>
 
-            <div className="verification-note">
+            <div className="verification-note" style={{ background: routeColor + '10', borderColor: routeColor, color: routeColor }}>
               <BadgeCheck size={17} />
               <span>
                 Only verified boarding information should be used to guide passengers.

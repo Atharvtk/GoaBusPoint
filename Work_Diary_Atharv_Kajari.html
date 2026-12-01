@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Work Diary — GoaBusPoint | Atharv Kajari</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 15mm 15mm 15mm;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #1e293b;
+    background: #ffffff;
+    line-height: 1.5;
+    font-size: 13px;
+  }
+  
+  /* Header styling */
+  .header-card {
+    border-bottom: 2.5px solid #087f62;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  .title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.4px;
+    margin-bottom: 8px;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+  }
+  .meta-item strong {
+    color: #64748b;
+    font-size: 11px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 2px;
+    letter-spacing: 0.5px;
+  }
+  .meta-item span, .meta-item a {
+    color: #0f172a;
+    font-weight: 600;
+    text-decoration: none;
+    word-break: break-all;
+  }
+  .meta-item a {
+    color: #087f62;
+  }
+
+  /* Section styles */
+  .section {
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    border-left: 3.5px solid #087f62;
+    padding-left: 8px;
+    margin-bottom: 8px;
+  }
+  .section-desc {
+    color: #334155;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+
+  /* List styles */
+  ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  li.bullet-item {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 7px;
+    color: #334155;
+  }
+  li.bullet-item::before {
+    content: "•";
+    position: absolute;
+    left: 4px;
+    color: #087f62;
+    font-size: 16px;
+    line-height: 1;
+    top: 0px;
+  }
+  li.bullet-item strong {
+    color: #0f172a;
+  }
+
+  /* Nested list */
+  ul.sub-list {
+    margin-top: 5px;
+    margin-left: 6px;
+  }
+  ul.sub-list li {
+    position: relative;
+    padding-left: 16px;
+    margin-bottom: 4px;
+    color: #475569;
+    font-size: 12.5px;
+  }
+  ul.sub-list li::before {
+    content: "○";
+    position: absolute;
+    left: 2px;
+    color: #087f62;
+    font-size: 11px;
+    top: 2px;
+  }
+
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 12px;
+    color: #0f172a;
+  }
+
+  /* Prompts Section */
+  .prompts-intro {
+    font-size: 13px;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 12px;
+    padding: 7px 10px;
+    background: #f1f5f9;
+    border-radius: 6px;
+    border-left: 3px solid #087f62;
+  }
+  .prompt-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+  }
+  .prompt-header {
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 7px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+  }
+  .prompt-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .prompt-badge {
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+  .prompt-body {
+    padding: 8px 10px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 11.5px;
+    color: #1e293b;
+    background: #fafafa;
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: 1.4;
+  }
+  .prompt-result {
+    padding: 6px 10px;
+    background: #f0fdf4;
+    border-top: 1px dashed #bbf7d0;
+    color: #166534;
+    font-size: 12px;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+  }
+  .prompt-result strong {
+    color: #14532d;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 14px 0;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Header Card -->
+  <div class="header-card">
+    <h1 class="title">Work Diary — GoaBusPoint</h1>
+    <div class="meta-grid">
+      <div class="meta-item">
+        <strong>Name</strong>
+        <span>Atharv Kajari</span>
+      </div>
+      <div class="meta-item">
+        <strong>Project</strong>
+        <span>GoaBusPoint</span>
+      </div>
+      <div class="meta-item">
+        <strong>GitHub Repository</strong>
+        <a href="https://github.com/Atharvtk/GoaBusPoint">Atharvtk/GoaBusPoint</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 1 -->
+  <div class="section">
+    <h2 class="section-title">1. User Research & Team Planning</h2>
+    <ul>
+      <li class="bullet-item">
+        <strong>Bootcamp Context:</strong> Attended a technical bootcamp during the initial phase, so I could not contribute to drafting the early questionnaires.
+      </li>
+      <li class="bullet-item">
+        <strong>Interviews & Transcription:</strong> Upon returning, personally conducted audio-recorded interviews with 3 people and completed the full transcription of the audio recordings.
+      </li>
+      <li class="bullet-item">
+        <strong>Analysis & Key Notes:</strong> Analyzed the conversations, extracted the important key notes and takeaways, and shared them with teammates to build the user personas.
+      </li>
+      <li class="bullet-item">
+        <strong>Project Planning:</strong> Actively participated in team discussions and roadmap planning to complete the project.
+      </li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Section 2 -->
+  <div class="section">
+    <h2 class="section-title">2. First Prototype</h2>
+    <ul>
+      <li class="bullet-item">
+        <strong>Built First Prototype:</strong> Developed the initial working prototype of the bus tracking app to demonstrate core navigation and map functionality before upgrading the team's main codebase.
+      </li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Section 3 -->
+  <div class="section">
+    <h2 class="section-title">3. Website & App Upgrades (Major Contributions)</h2>
+    <p class="section-desc">Took the teammate's website codebase and upgraded it into a live, fully-functional mobile application:</p>
+    <ul>
+      <li class="bullet-item">
+        <strong>Repository Unification:</strong> Merged the separate frontend and backend folders into a single unified full-stack repository and set up version control on GitHub (<code>Atharvtk/GoaBusPoint</code>).
+      </li>
+      <li class="bullet-item">
+        <strong>Highway Coordinate Accuracy:</strong> Replaced off-road/inaccurate stop coordinates with 26 verified GPS coordinates mapped directly along the NH66 highway route (from Mapusa KTC Bus Stand to Casarvarnem).
+      </li>
+      <li class="bullet-item">
+        <strong>Live MySQL Backend Integration:</strong>
+        <ul class="sub-list">
+          <li>Connected frontend API service (<code>api.js</code>) to the live Node.js/Express MySQL backend (<code>/api/stops/route</code>, <code>/api/stops/search</code>, <code>/api/stops/:id</code>).</li>
+          <li>Implemented an automatic local fallback system so the app keeps working seamlessly even if offline or disconnected from the database.</li>
+          <li>Added live debounced search (250ms) and verified stop badges.</li>
+        </ul>
+      </li>
+      <li class="bullet-item">
+        <strong>Map UX & Bug Fixes:</strong>
+        <ul class="sub-list">
+          <li><strong>Fixed Auto-Zoom Lock:</strong> Removed the 3-second force-zoom (<code>flyTo(..., 15)</code>) that fought user zoom, replacing it with smooth <code>panTo</code> that preserves the user's manual zoom level.</li>
+          <li><strong>User Location Beacon:</strong> Created a high-visibility Royal Blue pulsating location marker with animated rings.</li>
+          <li><strong>Fixed Fatal Crash:</strong> Resolved the <code>Invalid LatLng object: (undefined, undefined)</code> white-screen crash in <code>MapBoundsAdjuster</code> and fixed distance calculation errors.</li>
+        </ul>
+      </li>
+      <li class="bullet-item">
+        <strong>Converted to Installable Mobile App (PWA):</strong>
+        <ul class="sub-list">
+          <li>Turned the website into a standalone installable mobile app using a Web App Manifest (<code>manifest.json</code>), service worker (<code>sw.js</code>), and custom app icons.</li>
+          <li>Verified installation and smooth operation directly on mobile phone hardware.</li>
+        </ul>
+      </li>
+      <li class="bullet-item">
+        <strong>Cloud Deployment:</strong> Configured Vercel SPA rewrites (<code>vercel.json</code>) to prevent 404s on page reloads and deployed the app live.
+      </li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Section 4: Prompts -->
+  <div class="section">
+    <div class="prompts-intro">
+      Below is the chronological log of technical prompts engineered and provided to Claude Code to execute the development:
+    </div>
+
+    <!-- Prompt 1 -->
+    <div class="prompt-card">
+      <div class="prompt-header">
+        <span class="prompt-title">Prompt 1: Initial Prototype MVP Build</span>
+        <span class="prompt-badge">markdown</span>
+      </div>
+      <div class="prompt-body">I have a pre-configured Vite + React + Tailwind CSS project with Leaflet and lucide-react already installed. Real bus stop data for Bambolim to Panaji is located at src/data/routes.json.
+Please build the complete MVP for our Goa Bus Tracker web app:
+
+1. Map Component (src/components/BusMap.jsx): Render Leaflet map, use L.divIcon, smooth polyline, and pulsing blue user marker.
+2. Distance & Upcoming Stop Calculation (src/utils/geo.js): Haversine distance, passed/next stop analysis, 100m arriving threshold.
+3. Trip Simulator & Live GPS Toggle: watchPosition live GPS vs demo step simulation every 3s.
+4. UI Layout (src/App.jsx): Route dropdown, direction swap, floating Next Stop card with distance, collapsible stops drawer.</div>
+      <div class="prompt-result">
+        <strong>Result:</strong> Generated the mathematical Geo/Haversine engine, Leaflet map component with pulse marker, and simulation hook.
+      </div>
+    </div>
+
+    <!-- Prompt 2 -->
+    <div class="prompt-card">
+      <div class="prompt-header">
+        <span class="prompt-title">Prompt 2: GitHub Repository Creation & Initial Push</span>
+        <span class="prompt-badge">powershell</span>
+      </div>
+      <div class="prompt-body">$token = (Get-Content "$env:USERPROFILE\.git-credentials" | Select-String "Atharvtk") -replace ".*:([^@]+)@.*", '$1'
+$body = @{ name = "goa-bus-tracker"; description = "Goa Bus Tracker - Real-time upcoming stop alerts"; private = $false } | ConvertTo-Json
+Invoke-RestMethod -Uri "https://api.github.com/user/repos" -Method Post -Headers @{ Authorization = "Bearer $token"; "User-Agent" = "PowerShell" } -Body $body -ContentType "application/json"
+$env:Path = "C:\Program Files\Git\cmd;" + $env:Path
+git remote set-url origin "https://${token}@github.com/Atharvtk/goa-bus-tracker.git"
+git push -u origin main
+git remote set-url origin "https://github.com/Atharvtk/goa-bus-tracker.git"</div>
+      <div class="prompt-result">
+        <strong>Result:</strong> Automated remote repository provisioning via GitHub REST API and successfully pushed initial codebase.
+      </div>
+    </div>
+
+    <!-- Prompt 3 -->
+    <div class="prompt-card">
+      <div class="prompt-header">
+        <span class="prompt-title">Prompt 3: Repository Unification & Structure Setup</span>
+        <span class="prompt-badge">markdown</span>
+      </div>
+      <div class="prompt-body">I want to organize and unify our GoaBusPoint web application into C:\Users\athar\GoaBusPoint and push it to my GitHub account (Atharvtk).
+
+1. Merge backend, database, and docs from Starter Project and enhanced frontend from Navigating project into C:\Users\athar\GoaBusPoint using robocopy excluding node_modules.
+2. Create root .gitignore and comprehensive README.md.
+3. Initialize Git, create repo 'GoaBusPoint' via GitHub API, and push main branch.</div>
+      <div class="prompt-result">
+        <strong>Result:</strong> Created unified monorepo structure with backend and frontend, and established GitHub repo Atharvtk/GoaBusPoint.
+      </div>
+    </div>
+
+    <!-- Prompt 4 -->
+    <div class="prompt-card">
+      <div class="prompt-header">
+        <span class="prompt-title">Prompt 4: Geospatial Route Navigation Engine Upgrade</span>
+        <span class="prompt-badge">markdown</span>
+      </div>
+      <div class="prompt-body">Upgrade the map experience in frontend/ to support full route navigation and live passenger tracking:
+
+1. Populate GPS coordinates for all 26 stops in frontend/src/data/stops.js from Mapusa KTC to Casarvarnem.
+2. Implement frontend/src/utils/geo.js with haversineMeters, formatDistance, and analyseRoute.
+3. Implement frontend/src/hooks/useBusTracking.js with Live GPS and Demo Simulation.
+4. Create frontend/src/components/RouteTrackerMap.jsx with route polyline, stop pins, pulsing beacon, and Next Stop card.
+5. Embed RouteTrackerMap into RouteStops.jsx and upgrade MapView.jsx.</div>
+      <div class="prompt-result">
+        <strong>Result:</strong> Added 26-stop geospatial dataset, integrated RouteTrackerMap into directory page, and enabled demo trip simulation.
+      </div>
+    </div>
+
+    <!-- Prompt 5 -->
+    <div class="prompt-card">
+      <div class="prompt-header">
+        <span class="prompt-title">Prompt 5: Map Zoom Bugfix, Crash Resolution & Live Marker Visibility</span>
+        <span class="prompt-badge">markdown</span>
+      </div>
+      <div class="prompt-body">In frontend/src/components/MapView.jsx, fix the fatal TypeError that crashes the app when location is received:
+
+1. Fix MapBoundsAdjuster: stopPosition is an array [lat, lng], access array indices instead of .latitude/.longitude to eliminate 'Invalid LatLng object: (undefined, undefined)'.
+2. Fix haversineMeters call: pass [userPosition.latitude, userPosition.longitude] array format.
+3. In RouteTrackerMap.jsx, replace flyTo(..., 15) with map.panTo to stop overriding manual user zoom levels.
+4. Ensure Royal Blue user beacon has explicit 36x36px dimensions and z-index 1000.</div>
+      <div class="prompt-result">
+        <strong>Result:</strong> Completely eliminated the React crash, fixed distance calculations, stabilized user zoom retention, and enhanced marker visibility.
+      </div>
+    </div>
+
+    <!-- Prompt 6 -->
+    <div class="prompt-card">
+      <div class="prompt-header">
+        <span class="prompt-title">Prompt 6: Milestone 1 — Live MySQL Backend Integration</span>
+        <span class="prompt-badge">markdown</span>
+      </div>
+      <div class="prompt-body">Please implement Milestone 1: Connect our GoaBusPoint frontend (frontend/) to our live Express + MySQL backend (backend/):
+
+1. In backend/, run npm install and sync coordinates to MySQL bus_stops table with coordinate_status = 'field_verified'.
+2. Create frontend/src/services/api.js with getRouteStops, searchStopsApi, and getStopById with defensive fallback to stops.js.
+3. Connect StopSearch.jsx (debounce), RouteStops.jsx, and StopDetails.jsx to live API.</div>
+      <div class="prompt-result">
+        <strong>Result:</strong> Synced verified coordinates to MySQL database and delivered live API data binding with full offline fallback.
+      </div>
+    </div>
+
+    <!-- Prompt 7 -->
+    <div class="prompt-card">
+      <div class="prompt-header">
+        <span class="prompt-title">Prompt 7: Production PWA Mobile Manifest & Vercel SPA Routing</span>
+        <span class="prompt-badge">markdown</span>
+      </div>
+      <div class="prompt-body">Prepare frontend/ for instant mobile PWA install and Vercel deployment:
+
+1. Create frontend/public/manifest.json with standalone display mode and app metadata.
+2. Update frontend/index.html with mobile meta tags and manifest link.
+3. Add frontend/vercel.json with SPA rewrite rules for client-side routing.
+4. Add Service Worker (sw.js) and high-resolution PNG icons (pwa-192x192.png, pwa-512x512.png) to satisfy mobile PWA installability requirements.</div>
+      <div class="prompt-result">
+        <strong>Result:</strong> Configured full PWA capabilities, generated Service Worker & Android/iOS assets, configured Vercel SPA routing, enabling mobile installation and offline operation.
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

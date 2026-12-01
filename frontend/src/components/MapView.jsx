@@ -3,6 +3,7 @@ import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import { ExternalLink, MapPin, CheckCheck, LocateFixed } from 'lucide-react';
 import { stops } from '../data/stops';
+import { allBambolimStops, getStopById as getBambolimStopById } from '../data/bambolimRoutes';
 import { haversineMeters, formatDistance } from '../utils/geo';
 
 const markerIcon = new L.Icon({
@@ -64,17 +65,20 @@ export default function MapView({ stop }) {
   const [gpsStatus, setGpsStatus] = useState('asking');
   const [watchId, setWatchId] = useState(null);
 
-  // Get verified coordinates from our stops data
-  const stopData = useMemo(() =>
-    stops.find(s => s.id === stop.id),
-    [stop.id]
-  );
+  // Get verified coordinates from our stops data (Mapusa or Bambolim)
+  const isBambolimStop = stop.id >= 100;
+  const stopData = useMemo(() => {
+    if (isBambolimStop) {
+      return getBambolimStopById(stop.id);
+    }
+    return stops.find(s => s.id === stop.id);
+  }, [stop.id, isBambolimStop]);
 
   const hasVerifiedCoords = stopData && stopData.latitude && stopData.longitude;
   const stopPosition = hasVerifiedCoords
     ? [stopData.latitude, stopData.longitude]
     : null;
-  const defaultCenter = [15.5937, 73.8141];
+  const defaultCenter = isBambolimStop ? [15.4909, 73.8278] : [15.5937, 73.8141];
 
   const distanceAway = useMemo(() => {
     if (!userPosition || !hasVerifiedCoords) return null;

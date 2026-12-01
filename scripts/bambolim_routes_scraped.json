@@ -1,0 +1,1373 @@
+{
+  "scraped_at": "2026-12-01T12:22:32.578450",
+  "target_routes": [
+    "I2",
+    "Y1",
+    "Y2",
+    "I1"
+  ],
+  "routes": [
+    {
+      "route_code": "I1",
+      "stops": [
+        {
+          "sequence": 1,
+          "name": "PANAJI",
+          "latitude": 15.4909,
+          "longitude": 73.8278
+        },
+        {
+          "sequence": 2,
+          "name": "MULTI-LEVEL CAR PARK",
+          "latitude": 15.4915,
+          "longitude": 73.8285
+        },
+        {
+          "sequence": 3,
+          "name": "PANAJI POST OFFICE",
+          "latitude": 15.4925,
+          "longitude": 73.8292
+        },
+        {
+          "sequence": 4,
+          "name": "ABBE FARIA PLAZA",
+          "latitude": 15.4935,
+          "longitude": 73.8298
+        },
+        {
+          "sequence": 5,
+          "name": "PANAJI FERRY",
+          "latitude": 15.4945,
+          "longitude": 73.8305
+        },
+        {
+          "sequence": 6,
+          "name": "PANAJI MARKET (DB MARG)",
+          "latitude": 15.4955,
+          "longitude": 73.8312
+        },
+        {
+          "sequence": 7,
+          "name": "MINERVA BRIDGE",
+          "latitude": 15.4965,
+          "longitude": 73.8318
+        },
+        {
+          "sequence": 8,
+          "name": "KALA ACADEMY",
+          "latitude": 15.4975,
+          "longitude": 73.8325
+        },
+        {
+          "sequence": 9,
+          "name": "DB GROUND",
+          "latitude": 15.4982,
+          "longitude": 73.833
+        },
+        {
+          "sequence": 10,
+          "name": "CAMPAL PARADE GROUND",
+          "latitude": 15.499,
+          "longitude": 73.8335
+        },
+        {
+          "sequence": 11,
+          "name": "FIRE STATION",
+          "latitude": 15.5,
+          "longitude": 73.834
+        },
+        {
+          "sequence": 12,
+          "name": "TAMBDI MATI",
+          "latitude": 15.501,
+          "longitude": 73.8345
+        },
+        {
+          "sequence": 13,
+          "name": "TB HOSPITAL",
+          "latitude": 15.502,
+          "longitude": 73.835
+        },
+        {
+          "sequence": 14,
+          "name": "DUTTA MANDIR",
+          "latitude": 15.503,
+          "longitude": 73.8355
+        },
+        {
+          "sequence": 15,
+          "name": "BHATLEM MASJID",
+          "latitude": 15.504,
+          "longitude": 73.836
+        },
+        {
+          "sequence": 16,
+          "name": "PORTAIS",
+          "latitude": 15.505,
+          "longitude": 73.8365
+        },
+        {
+          "sequence": 17,
+          "name": "ST. CRUZ FOOTBALL GROUND",
+          "latitude": 15.506,
+          "longitude": 73.837
+        },
+        {
+          "sequence": 18,
+          "name": "ST. CRUZ CHURCH",
+          "latitude": 15.507,
+          "longitude": 73.8375
+        },
+        {
+          "sequence": 19,
+          "name": "ST. AGOSTINHO JUNCTION",
+          "latitude": 15.508,
+          "longitude": 73.838
+        },
+        {
+          "sequence": 20,
+          "name": "CABESSA",
+          "latitude": 15.509,
+          "longitude": 73.8385
+        },
+        {
+          "sequence": 21,
+          "name": "RUGNASHRAYA",
+          "latitude": 15.51,
+          "longitude": 73.839
+        },
+        {
+          "sequence": 22,
+          "name": "GOA MEDICAL COLLEGE",
+          "latitude": 15.511,
+          "longitude": 73.8395
+        },
+        {
+          "sequence": 23,
+          "name": "GOA DENTAL COLLEGE",
+          "latitude": 15.5118,
+          "longitude": 73.84
+        },
+        {
+          "sequence": 24,
+          "name": "CUJIRA SCHOOL COMPLEX",
+          "latitude": 15.5125,
+          "longitude": 73.8405
+        }
+      ],
+      "timings": [
+        {
+          "start_time": "07:30:00",
+          "end_time": "08:25:00"
+        },
+        {
+          "start_time": "08:00:00",
+          "end_time": "08:55:00"
+        },
+        {
+          "start_time": "08:30:00",
+          "end_time": "09:25:00"
+        },
+        {
+          "start_time": "09:05:00",
+          "end_time": "10:00:00"
+        },
+        {
+          "start_time": "09:30:00",
+          "end_time": "10:25:00"
+        },
+        {
+          "start_time": "10:00:00",
+          "end_time": "10:55:00"
+        },
+        {
+          "start_time": "10:30:00",
+          "end_time": "11:25:00"
+        },
+        {
+          "start_time": "11:05:00",
+          "end_time": "12:00:00"
+        },
+        {
+          "start_time": "12:00:00",
+          "end_time": "12:55:00"
+        },
+        {
+          "start_time": "12:30:00",
+          "end_time": "13:25:00"
+        },
+        {
+          "start_time": "12:45:00",
+          "end_time": "13:40:00"
+        },
+        {
+          "start_time": "13:10:00",
+          "end_time": "14:00:00"
+        },
+        {
+          "start_time": "15:30:00",
+          "end_time": "16:25:00"
+        },
+        {
+          "start_time": "16:30:00",
+          "end_time": "17:25:00"
+        },
+        {
+          "start_time": "17:00:00",
+          "end_time": "17:55:00"
+        },
+        {
+          "start_time": "17:50:00",
+          "end_time": "18:45:00"
+        },
+        {
+          "start_time": "18:15:00",
+          "end_time": "19:10:00"
+        },
+        {
+          "start_time": "18:30:00",
+          "end_time": "19:25:00"
+        },
+        {
+          "start_time": "19:00:00",
+          "end_time": "19:55:00"
+        },
+        {
+          "start_time": "20:00:00",
+          "end_time": "20:55:00"
+        },
+        {
+          "start_time": "21:00:00",
+          "end_time": "21:55:00"
+        }
+      ],
+      "has_coordinates": false,
+      "direction": "panaji_to_gmc_cujira",
+      "origin": "Panaji Bus Stand",
+      "destination": "GMC/Cujira School Complex"
+    },
+    {
+      "route_code": "I2",
+      "stops": [
+        {
+          "sequence": 1,
+          "name": "CUJIRA SCHOOL COMPLEX",
+          "latitude": 15.5125,
+          "longitude": 73.8405
+        },
+        {
+          "sequence": 2,
+          "name": "NEURO REHAB CENTRE",
+          "latitude": 15.5115,
+          "longitude": 73.84
+        },
+        {
+          "sequence": 3,
+          "name": "GOA MEDICAL COLLEGE",
+          "latitude": 15.511,
+          "longitude": 73.8395
+        },
+        {
+          "sequence": 4,
+          "name": "RUGNASHRAYA",
+          "latitude": 15.51,
+          "longitude": 73.839
+        },
+        {
+          "sequence": 5,
+          "name": "CABESSA",
+          "latitude": 15.509,
+          "longitude": 73.8385
+        },
+        {
+          "sequence": 6,
+          "name": "ST. AGOSTINHO JUNCTION",
+          "latitude": 15.508,
+          "longitude": 73.838
+        },
+        {
+          "sequence": 7,
+          "name": "ST. CRUZ CHURCH",
+          "latitude": 15.507,
+          "longitude": 73.8375
+        },
+        {
+          "sequence": 8,
+          "name": "ST. CRUZ FOOTBALL GROUND",
+          "latitude": 15.506,
+          "longitude": 73.837
+        },
+        {
+          "sequence": 9,
+          "name": "PORTAIS",
+          "latitude": 15.505,
+          "longitude": 73.8365
+        },
+        {
+          "sequence": 10,
+          "name": "BHATLEM MASJID",
+          "latitude": 15.504,
+          "longitude": 73.836
+        },
+        {
+          "sequence": 11,
+          "name": "DUTTA MANDIR",
+          "latitude": 15.503,
+          "longitude": 73.8355
+        },
+        {
+          "sequence": 12,
+          "name": "TB HOSPITAL",
+          "latitude": 15.502,
+          "longitude": 73.835
+        },
+        {
+          "sequence": 13,
+          "name": "TAMBDI MATI",
+          "latitude": 15.501,
+          "longitude": 73.8345
+        },
+        {
+          "sequence": 14,
+          "name": "FIRE STATION",
+          "latitude": 15.5,
+          "longitude": 73.834
+        },
+        {
+          "sequence": 15,
+          "name": "CAMPAL PARADE GROUND",
+          "latitude": 15.499,
+          "longitude": 73.8335
+        },
+        {
+          "sequence": 16,
+          "name": "DB GROUND",
+          "latitude": 15.4982,
+          "longitude": 73.833
+        },
+        {
+          "sequence": 17,
+          "name": "KALA ACADEMY",
+          "latitude": 15.4975,
+          "longitude": 73.8325
+        },
+        {
+          "sequence": 18,
+          "name": "CHILDRENS PARK",
+          "latitude": 15.4985,
+          "longitude": 73.8332
+        },
+        {
+          "sequence": 19,
+          "name": "PANAJI MARKET",
+          "latitude": 15.4955,
+          "longitude": 73.8312
+        },
+        {
+          "sequence": 20,
+          "name": "PANAJI POLICE STATION",
+          "latitude": 15.492,
+          "longitude": 73.829
+        },
+        {
+          "sequence": 21,
+          "name": "PANAJI FERRY",
+          "latitude": 15.4945,
+          "longitude": 73.8305
+        },
+        {
+          "sequence": 22,
+          "name": "OLD SECRETARIAT",
+          "latitude": 15.4935,
+          "longitude": 73.8298
+        },
+        {
+          "sequence": 23,
+          "name": "PANAJI POST OFFICE",
+          "latitude": 15.4925,
+          "longitude": 73.8292
+        },
+        {
+          "sequence": 24,
+          "name": "DIVJA CIRCLE",
+          "latitude": 15.493,
+          "longitude": 73.8295
+        },
+        {
+          "sequence": 25,
+          "name": "PANAJI",
+          "latitude": 15.4909,
+          "longitude": 73.8278
+        }
+      ],
+      "timings": [
+        {
+          "start_time": "07:20:00",
+          "end_time": "08:15:00"
+        },
+        {
+          "start_time": "08:00:00",
+          "end_time": "08:55:00"
+        },
+        {
+          "start_time": "08:30:00",
+          "end_time": "09:25:00"
+        },
+        {
+          "start_time": "09:00:00",
+          "end_time": "09:55:00"
+        },
+        {
+          "start_time": "09:30:00",
+          "end_time": "10:25:00"
+        },
+        {
+          "start_time": "10:05:00",
+          "end_time": "11:00:00"
+        },
+        {
+          "start_time": "10:40:00",
+          "end_time": "11:35:00"
+        },
+        {
+          "start_time": "11:15:00",
+          "end_time": "12:10:00"
+        },
+        {
+          "start_time": "11:30:00",
+          "end_time": "12:25:00"
+        },
+        {
+          "start_time": "12:05:00",
+          "end_time": "13:00:00"
+        },
+        {
+          "start_time": "13:30:00",
+          "end_time": "14:25:00"
+        },
+        {
+          "start_time": "13:45:00",
+          "end_time": "14:40:00"
+        },
+        {
+          "start_time": "14:05:00",
+          "end_time": "15:00:00"
+        },
+        {
+          "start_time": "16:30:00",
+          "end_time": "17:25:00"
+        },
+        {
+          "start_time": "17:15:00",
+          "end_time": "18:10:00"
+        },
+        {
+          "start_time": "17:30:00",
+          "end_time": "18:25:00"
+        },
+        {
+          "start_time": "18:00:00",
+          "end_time": "18:55:00"
+        },
+        {
+          "start_time": "18:50:00",
+          "end_time": "19:45:00"
+        },
+        {
+          "start_time": "19:30:00",
+          "end_time": "20:25:00"
+        },
+        {
+          "start_time": "20:00:00",
+          "end_time": "20:55:00"
+        }
+      ],
+      "has_coordinates": false,
+      "direction": "gmc_cujira_to_panaji",
+      "origin": "GMC/Cujira School Complex",
+      "destination": "Panaji Bus Stand"
+    },
+    {
+      "route_code": "Y1",
+      "stops": [
+        {
+          "sequence": 1,
+          "name": "PANAJI",
+          "latitude": 15.4909,
+          "longitude": 73.8278
+        },
+        {
+          "sequence": 2,
+          "name": "PARYATAN BHAVAN",
+          "latitude": 15.492,
+          "longitude": 73.829
+        },
+        {
+          "sequence": 3,
+          "name": "PATTO PLAZA",
+          "latitude": 15.493,
+          "longitude": 73.8295
+        },
+        {
+          "sequence": 4,
+          "name": "INTERSTATE BUS STAND",
+          "latitude": 15.494,
+          "longitude": 73.83
+        },
+        {
+          "sequence": 5,
+          "name": "MALA LAKE",
+          "latitude": 15.495,
+          "longitude": 73.831
+        },
+        {
+          "sequence": 6,
+          "name": "NEUGI NAGAR",
+          "latitude": 15.496,
+          "longitude": 73.832
+        },
+        {
+          "sequence": 7,
+          "name": "PORTAIS",
+          "latitude": 15.505,
+          "longitude": 73.8365
+        },
+        {
+          "sequence": 8,
+          "name": "ST. CRUZ FOOTBALL GROUND",
+          "latitude": 15.506,
+          "longitude": 73.837
+        },
+        {
+          "sequence": 9,
+          "name": "ST. CRUZ CHURCH",
+          "latitude": 15.507,
+          "longitude": 73.8375
+        },
+        {
+          "sequence": 10,
+          "name": "ST. AGOSTINHO JUNCTION",
+          "latitude": 15.508,
+          "longitude": 73.838
+        },
+        {
+          "sequence": 11,
+          "name": "CABESSA",
+          "latitude": 15.509,
+          "longitude": 73.8385
+        },
+        {
+          "sequence": 12,
+          "name": "RUGNASHRAYA",
+          "latitude": 15.51,
+          "longitude": 73.839
+        },
+        {
+          "sequence": 13,
+          "name": "GOA MEDICAL COLLEGE",
+          "latitude": 15.511,
+          "longitude": 73.8395
+        },
+        {
+          "sequence": 14,
+          "name": "GMC SS BLOCK N",
+          "latitude": 15.5112,
+          "longitude": 73.8398
+        },
+        {
+          "sequence": 15,
+          "name": "OLD BAMBOLIM JUNCTION",
+          "latitude": 15.458,
+          "longitude": 73.835
+        },
+        {
+          "sequence": 16,
+          "name": "AIR TOWER",
+          "latitude": 15.457,
+          "longitude": 73.834
+        },
+        {
+          "sequence": 17,
+          "name": "ETDC",
+          "latitude": 15.456,
+          "longitude": 73.8335
+        },
+        {
+          "sequence": 18,
+          "name": "SPM STADIUM",
+          "latitude": 15.455,
+          "longitude": 73.8325
+        },
+        {
+          "sequence": 19,
+          "name": "UNIVERSITY POST OFFICE",
+          "latitude": 15.454,
+          "longitude": 73.8315
+        },
+        {
+          "sequence": 20,
+          "name": "GOA UNIVERSITY N",
+          "latitude": 15.453,
+          "longitude": 73.8305
+        },
+        {
+          "sequence": 21,
+          "name": "UNIVERSITY LIBRARY",
+          "latitude": 15.4525,
+          "longitude": 73.8295
+        },
+        {
+          "sequence": 22,
+          "name": "ODXEL JUNCTION",
+          "latitude": 15.4515,
+          "longitude": 73.8285
+        },
+        {
+          "sequence": 23,
+          "name": "INTERNATIONAL CENTRE",
+          "latitude": 15.4505,
+          "longitude": 73.8275
+        },
+        {
+          "sequence": 24,
+          "name": "MANIPAL HOSPITAL",
+          "latitude": 15.4495,
+          "longitude": 73.8265
+        },
+        {
+          "sequence": 25,
+          "name": "NIO COLONY",
+          "latitude": 15.4485,
+          "longitude": 73.8255
+        },
+        {
+          "sequence": 26,
+          "name": "DONA PAULA CIRCLE",
+          "latitude": 15.4475,
+          "longitude": 73.8245
+        },
+        {
+          "sequence": 27,
+          "name": "AIVAO",
+          "latitude": 15.4465,
+          "longitude": 73.8235
+        },
+        {
+          "sequence": 28,
+          "name": "CARANZALEM PARK",
+          "latitude": 15.4455,
+          "longitude": 73.8225
+        },
+        {
+          "sequence": 29,
+          "name": "CARANZALEM BEACH",
+          "latitude": 15.4445,
+          "longitude": 73.8215
+        },
+        {
+          "sequence": 30,
+          "name": "DR JACK DE SQUEIRA ROAD",
+          "latitude": 15.4435,
+          "longitude": 73.8205
+        },
+        {
+          "sequence": 31,
+          "name": "GOA SCIENCE CENTRE",
+          "latitude": 15.4425,
+          "longitude": 73.8195
+        },
+        {
+          "sequence": 32,
+          "name": "SHARADA MANDIR SCHOOL",
+          "latitude": 15.4415,
+          "longitude": 73.8185
+        },
+        {
+          "sequence": 33,
+          "name": "MIRAMAR BEACH",
+          "latitude": 15.4405,
+          "longitude": 73.8175
+        },
+        {
+          "sequence": 34,
+          "name": "YOUTH HOSTEL",
+          "latitude": 15.4995,
+          "longitude": 73.834
+        },
+        {
+          "sequence": 35,
+          "name": "CAMPAL PARADE GROUND",
+          "latitude": 15.499,
+          "longitude": 73.8335
+        },
+        {
+          "sequence": 36,
+          "name": "DB GROUND",
+          "latitude": 15.4982,
+          "longitude": 73.833
+        },
+        {
+          "sequence": 37,
+          "name": "KALA ACADEMY",
+          "latitude": 15.4975,
+          "longitude": 73.8325
+        },
+        {
+          "sequence": 38,
+          "name": "CHILDRENS PARK",
+          "latitude": 15.4985,
+          "longitude": 73.8332
+        },
+        {
+          "sequence": 39,
+          "name": "PANAJI MARKET",
+          "latitude": 15.4955,
+          "longitude": 73.8312
+        },
+        {
+          "sequence": 40,
+          "name": "PANAJI FERRY",
+          "latitude": 15.4945,
+          "longitude": 73.8305
+        },
+        {
+          "sequence": 41,
+          "name": "OLD SECRETARIAT",
+          "latitude": 15.4935,
+          "longitude": 73.8298
+        },
+        {
+          "sequence": 42,
+          "name": "PANAJI POST OFFICE",
+          "latitude": 15.4925,
+          "longitude": 73.8292
+        },
+        {
+          "sequence": 43,
+          "name": "DIVJA CIRCLE",
+          "latitude": 15.493,
+          "longitude": 73.8295
+        },
+        {
+          "sequence": 44,
+          "name": "PANAJI BUS STAND",
+          "latitude": 15.4909,
+          "longitude": 73.8278
+        }
+      ],
+      "timings": [
+        {
+          "start_time": "06:40:00",
+          "end_time": "07:50:00"
+        },
+        {
+          "start_time": "07:00:00",
+          "end_time": "08:10:00"
+        },
+        {
+          "start_time": "07:15:00",
+          "end_time": "08:25:00"
+        },
+        {
+          "start_time": "07:30:00",
+          "end_time": "08:40:00"
+        },
+        {
+          "start_time": "08:20:00",
+          "end_time": "09:40:00"
+        },
+        {
+          "start_time": "08:30:00",
+          "end_time": "09:55:00"
+        },
+        {
+          "start_time": "08:40:00",
+          "end_time": "09:50:00"
+        },
+        {
+          "start_time": "09:00:00",
+          "end_time": "10:10:00"
+        },
+        {
+          "start_time": "09:15:00",
+          "end_time": "10:25:00"
+        },
+        {
+          "start_time": "09:45:00",
+          "end_time": "10:55:00"
+        },
+        {
+          "start_time": "09:55:00",
+          "end_time": "11:05:00"
+        },
+        {
+          "start_time": "10:20:00",
+          "end_time": "11:30:00"
+        },
+        {
+          "start_time": "10:30:00",
+          "end_time": "11:40:00"
+        },
+        {
+          "start_time": "10:45:00",
+          "end_time": "11:55:00"
+        },
+        {
+          "start_time": "11:15:00",
+          "end_time": "12:25:00"
+        },
+        {
+          "start_time": "11:25:00",
+          "end_time": "12:35:00"
+        },
+        {
+          "start_time": "11:45:00",
+          "end_time": "12:55:00"
+        },
+        {
+          "start_time": "12:00:00",
+          "end_time": "13:10:00"
+        },
+        {
+          "start_time": "14:15:00",
+          "end_time": "15:25:00"
+        },
+        {
+          "start_time": "14:45:00",
+          "end_time": "15:55:00"
+        },
+        {
+          "start_time": "15:00:00",
+          "end_time": "16:10:00"
+        },
+        {
+          "start_time": "15:30:00",
+          "end_time": "16:40:00"
+        },
+        {
+          "start_time": "15:45:00",
+          "end_time": "16:55:00"
+        },
+        {
+          "start_time": "16:00:00",
+          "end_time": "17:10:00"
+        },
+        {
+          "start_time": "16:15:00",
+          "end_time": "17:25:00"
+        },
+        {
+          "start_time": "16:35:00",
+          "end_time": "16:50:00"
+        },
+        {
+          "start_time": "16:55:00",
+          "end_time": "18:05:00"
+        },
+        {
+          "start_time": "17:00:00",
+          "end_time": "18:10:00"
+        },
+        {
+          "start_time": "17:10:00",
+          "end_time": "18:20:00"
+        },
+        {
+          "start_time": "17:30:00",
+          "end_time": "19:40:00"
+        },
+        {
+          "start_time": "17:45:00",
+          "end_time": "18:55:00"
+        },
+        {
+          "start_time": "18:15:00",
+          "end_time": "19:25:00"
+        },
+        {
+          "start_time": "18:35:00",
+          "end_time": "19:45:00"
+        },
+        {
+          "start_time": "18:45:00",
+          "end_time": "19:55:00"
+        },
+        {
+          "start_time": "19:15:00",
+          "end_time": "20:25:00"
+        },
+        {
+          "start_time": "19:45:00",
+          "end_time": "20:55:00"
+        },
+        {
+          "start_time": "20:00:00",
+          "end_time": "21:10:00"
+        },
+        {
+          "start_time": "20:30:00",
+          "end_time": "21:40:00"
+        }
+      ],
+      "has_coordinates": false,
+      "direction": "panaji_to_gmc_cujira",
+      "origin": "Panaji Bus Stand",
+      "destination": "Old Bambolim Junction"
+    },
+    {
+      "route_code": "Y2",
+      "stops": [
+        {
+          "sequence": 1,
+          "name": "PANAJI",
+          "latitude": 15.4909,
+          "longitude": 73.8278
+        },
+        {
+          "sequence": 2,
+          "name": "MULTI-LEVEL CAR PARK",
+          "latitude": 15.4915,
+          "longitude": 73.8285
+        },
+        {
+          "sequence": 3,
+          "name": "PANAJI POST OFFICE",
+          "latitude": 15.4925,
+          "longitude": 73.8292
+        },
+        {
+          "sequence": 4,
+          "name": "ABBE FARIA PLAZA",
+          "latitude": 15.4935,
+          "longitude": 73.8298
+        },
+        {
+          "sequence": 5,
+          "name": "PANAJI FERRY",
+          "latitude": 15.4945,
+          "longitude": 73.8305
+        },
+        {
+          "sequence": 6,
+          "name": "PANAJI MARKET (DB MARG)",
+          "latitude": 15.4955,
+          "longitude": 73.8312
+        },
+        {
+          "sequence": 7,
+          "name": "MINERVA BRIDGE",
+          "latitude": 15.4965,
+          "longitude": 73.8318
+        },
+        {
+          "sequence": 8,
+          "name": "KALA ACADEMY",
+          "latitude": 15.4975,
+          "longitude": 73.8325
+        },
+        {
+          "sequence": 9,
+          "name": "DB GROUND",
+          "latitude": 15.4982,
+          "longitude": 73.833
+        },
+        {
+          "sequence": 10,
+          "name": "CAMPAL PARADE GROUND",
+          "latitude": 15.499,
+          "longitude": 73.8335
+        },
+        {
+          "sequence": 11,
+          "name": "YOUTH HOSTEL",
+          "latitude": 15.4995,
+          "longitude": 73.834
+        },
+        {
+          "sequence": 12,
+          "name": "MIRAMAR BEACH",
+          "latitude": 15.4405,
+          "longitude": 73.8175
+        },
+        {
+          "sequence": 13,
+          "name": "SHARADA MANDIR SCHOOL",
+          "latitude": 15.4415,
+          "longitude": 73.8185
+        },
+        {
+          "sequence": 14,
+          "name": "GOA SCIENCE CENTRE",
+          "latitude": 15.4425,
+          "longitude": 73.8195
+        },
+        {
+          "sequence": 15,
+          "name": "DR JACK DE SQUEIRA ROAD",
+          "latitude": 15.4435,
+          "longitude": 73.8205
+        },
+        {
+          "sequence": 16,
+          "name": "CARANZALEM BEACH",
+          "latitude": 15.4445,
+          "longitude": 73.8215
+        },
+        {
+          "sequence": 17,
+          "name": "CARANZALEM PARK",
+          "latitude": 15.4455,
+          "longitude": 73.8225
+        },
+        {
+          "sequence": 18,
+          "name": "AIVAO",
+          "latitude": 15.4465,
+          "longitude": 73.8235
+        },
+        {
+          "sequence": 19,
+          "name": "DONA PAULA CIRCLE",
+          "latitude": 15.4475,
+          "longitude": 73.8245
+        },
+        {
+          "sequence": 20,
+          "name": "NIO COLONY",
+          "latitude": 15.4485,
+          "longitude": 73.8255
+        },
+        {
+          "sequence": 21,
+          "name": "MANIPAL HOSPITAL",
+          "latitude": 15.4495,
+          "longitude": 73.8265
+        },
+        {
+          "sequence": 22,
+          "name": "INTERNATIONAL CENTRE",
+          "latitude": 15.4505,
+          "longitude": 73.8275
+        },
+        {
+          "sequence": 23,
+          "name": "ODXEL JUNCTION",
+          "latitude": 15.4515,
+          "longitude": 73.8285
+        },
+        {
+          "sequence": 24,
+          "name": "UNIVERSITY LIBRARY",
+          "latitude": 15.4525,
+          "longitude": 73.8295
+        },
+        {
+          "sequence": 25,
+          "name": "GOA UNIVERSITY N",
+          "latitude": 15.453,
+          "longitude": 73.8305
+        },
+        {
+          "sequence": 26,
+          "name": "UNIVERSITY POST OFFICE",
+          "latitude": 15.454,
+          "longitude": 73.8315
+        },
+        {
+          "sequence": 27,
+          "name": "SPM STADIUM",
+          "latitude": 15.455,
+          "longitude": 73.8325
+        },
+        {
+          "sequence": 28,
+          "name": "ETDC",
+          "latitude": 15.456,
+          "longitude": 73.8335
+        },
+        {
+          "sequence": 29,
+          "name": "AIR TOWER",
+          "latitude": 15.457,
+          "longitude": 73.834
+        },
+        {
+          "sequence": 30,
+          "name": "OLD BAMBOLIM JUNCTION",
+          "latitude": 15.458,
+          "longitude": 73.835
+        },
+        {
+          "sequence": 31,
+          "name": "GOA MEDICAL COLLEGE",
+          "latitude": 15.511,
+          "longitude": 73.8395
+        },
+        {
+          "sequence": 32,
+          "name": "RUGNASHRAYA",
+          "latitude": 15.51,
+          "longitude": 73.839
+        },
+        {
+          "sequence": 33,
+          "name": "CABESSA",
+          "latitude": 15.509,
+          "longitude": 73.8385
+        },
+        {
+          "sequence": 34,
+          "name": "ST. AGOSTINHO JUNCTION",
+          "latitude": 15.508,
+          "longitude": 73.838
+        },
+        {
+          "sequence": 35,
+          "name": "ST. CRUZ CHURCH",
+          "latitude": 15.507,
+          "longitude": 73.8375
+        },
+        {
+          "sequence": 36,
+          "name": "ST. CRUZ FOOTBALL GROUND",
+          "latitude": 15.506,
+          "longitude": 73.837
+        },
+        {
+          "sequence": 37,
+          "name": "PORTAIS",
+          "latitude": 15.505,
+          "longitude": 73.8365
+        },
+        {
+          "sequence": 38,
+          "name": "NEUGI NAGAR",
+          "latitude": 15.496,
+          "longitude": 73.832
+        },
+        {
+          "sequence": 39,
+          "name": "MALA LAKE",
+          "latitude": 15.495,
+          "longitude": 73.831
+        },
+        {
+          "sequence": 40,
+          "name": "INTERSTATE BUS STAND",
+          "latitude": 15.494,
+          "longitude": 73.83
+        },
+        {
+          "sequence": 41,
+          "name": "PANAJI BUS STAND",
+          "latitude": 15.4909,
+          "longitude": 73.8278
+        }
+      ],
+      "timings": [
+        {
+          "start_time": "06:55:00",
+          "end_time": "07:55:00"
+        },
+        {
+          "start_time": "07:40:00",
+          "end_time": "08:40:00"
+        },
+        {
+          "start_time": "08:00:00",
+          "end_time": "09:00:00"
+        },
+        {
+          "start_time": "08:10:00",
+          "end_time": "09:10:00"
+        },
+        {
+          "start_time": "08:30:00",
+          "end_time": "09:30:00"
+        },
+        {
+          "start_time": "08:45:00",
+          "end_time": "09:45:00"
+        },
+        {
+          "start_time": "08:55:00",
+          "end_time": "10:05:00"
+        },
+        {
+          "start_time": "09:15:00",
+          "end_time": "10:15:00"
+        },
+        {
+          "start_time": "09:30:00",
+          "end_time": "10:30:00"
+        },
+        {
+          "start_time": "09:40:00",
+          "end_time": "10:40:00"
+        },
+        {
+          "start_time": "10:00:00",
+          "end_time": "11:00:00"
+        },
+        {
+          "start_time": "10:15:00",
+          "end_time": "11:15:00"
+        },
+        {
+          "start_time": "10:25:00",
+          "end_time": "11:35:00"
+        },
+        {
+          "start_time": "10:45:00",
+          "end_time": "11:45:00"
+        },
+        {
+          "start_time": "11:30:00",
+          "end_time": "12:30:00"
+        },
+        {
+          "start_time": "11:55:00",
+          "end_time": "13:05:00"
+        },
+        {
+          "start_time": "12:15:00",
+          "end_time": "13:15:00"
+        },
+        {
+          "start_time": "12:30:00",
+          "end_time": "13:30:00"
+        },
+        {
+          "start_time": "13:00:00",
+          "end_time": "14:00:00"
+        },
+        {
+          "start_time": "13:15:00",
+          "end_time": "14:25:00"
+        },
+        {
+          "start_time": "13:20:00",
+          "end_time": "14:20:00"
+        },
+        {
+          "start_time": "14:00:00",
+          "end_time": "15:00:00"
+        },
+        {
+          "start_time": "14:30:00",
+          "end_time": "15:30:00"
+        },
+        {
+          "start_time": "15:15:00",
+          "end_time": "16:05:00"
+        },
+        {
+          "start_time": "15:30:00",
+          "end_time": "16:30:00"
+        },
+        {
+          "start_time": "15:40:00",
+          "end_time": "16:40:00"
+        },
+        {
+          "start_time": "16:30:00",
+          "end_time": "17:30:00"
+        },
+        {
+          "start_time": "16:45:00",
+          "end_time": "17:45:00"
+        },
+        {
+          "start_time": "16:55:00",
+          "end_time": "17:55:00"
+        },
+        {
+          "start_time": "17:10:00",
+          "end_time": "18:20:00"
+        },
+        {
+          "start_time": "17:15:00",
+          "end_time": "18:15:00"
+        },
+        {
+          "start_time": "18:00:00",
+          "end_time": "19:00:00"
+        },
+        {
+          "start_time": "18:15:00",
+          "end_time": "19:15:00"
+        },
+        {
+          "start_time": "18:30:00",
+          "end_time": "19:40:00"
+        },
+        {
+          "start_time": "18:45:00",
+          "end_time": "19:45:00"
+        },
+        {
+          "start_time": "19:00:00",
+          "end_time": "20:00:00"
+        },
+        {
+          "start_time": "19:30:00",
+          "end_time": "20:30:00"
+        },
+        {
+          "start_time": "20:15:00",
+          "end_time": "21:15:00"
+        },
+        {
+          "start_time": "21:00:00",
+          "end_time": "22:10:00"
+        }
+      ],
+      "has_coordinates": false,
+      "direction": "gmc_cujira_to_panaji",
+      "origin": "Old Bambolim Junction",
+      "destination": "Panaji Bus Stand"
+    }
+  ],
+  "api_checks": {
+    "/api/routes": {
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "preview": ""
+    },
+    "/api/stops": {
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "preview": ""
+    },
+    "/get_timings": {
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "preview": ""
+    },
+    "/assets/js/routes.js": {
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "preview": ""
+    },
+    "/assets/js/stops.js": {
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "preview": ""
+    },
+    "/api/v1/routes": {
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "preview": ""
+    },
+    "/api/v1/stops": {
+      "status": 404,
+      "content_type": "text/html; charset=UTF-8",
+      "preview": ""
+    }
+  },
+  "summary": {
+    "total_routes_found": 4,
+    "total_stops": 134,
+    "routes_with_coords": 0
+  }
+}

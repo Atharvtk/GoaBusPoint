@@ -4,12 +4,9 @@ import L from 'leaflet';
 import { Locate, MapPin, Play, Square, Navigation, Crosshair } from 'lucide-react';
 import { useBusTracking } from '../hooks/useBusTracking';
 import { analyseRoute, formatDistance } from '../utils/geo';
-import { stops } from '../data/stops';
 import './RouteTrackerMap.css';
 
-const orderedStops = stops.slice().sort((a, b) => a.sequence - b.sequence);
-
-// High-visibility Royal Blue user position marker (similar to prototype 1)
+// High-visibility Royal Blue user position marker
 const UserPositionMarker = ({ position }) => {
   if (!position) return null;
 
@@ -70,7 +67,7 @@ const StopMarker = ({ stop, isPassed, isNext, onClick }) => {
       <Popup>
         <div className="stop-popup">
           <h4>{stop.name}</h4>
-          <p className="stop-sequence">Stop #{stop.sequence} of 26</p>
+          <p className="stop-sequence">Stop #{stop.sequence} of {stop.totalStops || '?'}</p>
           {stop.landmarks?.length ? (
             <p className="stop-landmarks">
               <MapPin size={12} />
@@ -84,26 +81,26 @@ const StopMarker = ({ stop, isPassed, isNext, onClick }) => {
 };
 
 // Floating Next Stop Card overlay
-const NextStopCard = ({ nextStop, distance, arrivingNow, isActive }) => {
+const NextStopCard = ({ nextStop, distance, arrivingNow, isActive, routeColor }) => {
   if (!nextStop || !isActive) return null;
 
   return (
-    <div className={`next-stop-card ${arrivingNow ? 'arriving' : ''}`} role="alert">
-      <div className="card-header">
+    <div className={`next-stop-card ${arrivingNow ? 'arriving' : ''}`} role="alert" style={{ borderColor: routeColor }}>
+      <div className="card-header" style={{ color: routeColor }}>
         <span className="label">NEXT STOP</span>
         {arrivingNow && (
-          <span className="arriving-badge">
+          <span className="arriving-badge" style={{ background: routeColor }}>
             🚨 Arriving Now!
           </span>
         )}
       </div>
       <h3 className="stop-name">{nextStop.name}</h3>
-      <p className="distance">
+      <p className="distance" style={{ color: routeColor }}>
         <Navigation size={14} />
         {distance ? `${distance} away` : 'Approaching...'}
       </p>
       {arrivingNow && (
-        <div className="arriving-alert">
+        <div className="arriving-alert" style={{ background: routeColor + '20', color: routeColor }}>
           <span>Please get ready to alight</span>
         </div>
       )}
@@ -117,7 +114,6 @@ const RecenterControl = ({ position, isTracking, autoFollow }) => {
 
   useEffect(() => {
     if (position && isTracking && autoFollow) {
-      // Pan smoothly - preserves user's chosen zoom level completely!
       map.panTo([position.latitude, position.longitude], { animate: true, duration: 0.6 });
     }
   }, [position, isTracking, autoFollow, map]);
@@ -125,7 +121,27 @@ const RecenterControl = ({ position, isTracking, autoFollow }) => {
   return null;
 };
 
-export default function RouteTrackerMap() {
+// Calculate map center from stops
+function calculateMapCenter(stops) {
+  if (!stops || !stops.length) return [15.655, 73.851];
+
+  const validStops = stops.filter(s => s.latitude && s.longitude);
+  if (!validStops.length) return [15.655, 73.851];
+
+  let minLat = validStops[0].latitude, maxLat = validStops[0].latitude;
+  let minLng = validStops[0].longitude, maxLng = validStops[0].longitude;
+
+  for (const stop of validStops) {
+    minLat = Math.min(minLat, stop.latitude);
+    maxLat = Math.max(maxLat, stop.latitude);
+    minLng = Math.min(minLng, stop.longitude);
+    maxLng = Math.max(maxLng, stop.longitude);
+  }
+
+  return [(minLat + maxLat) / 2, (minLng + maxLng) / 2];
+}
+
+export default function RouteTrackerMap({ routeData, stops, routeColor = '#087f62' }) {
   const {
     userPosition,
     isLiveGps,
@@ -137,9 +153,31 @@ export default function RouteTrackerMap() {
     getStatus
   } = useBusTracking();
 
-  // Initial center showing entire North Goa route at zoom 11
-  const [mapCenter] = useState([15.655, 73.851]);
-  const [mapZoom] = useState(11);
+  // Order stops by sequence
+  const orderedStops = useMemo(() => {
+    return stops
+      .filter(s => s.latitude && s.longitude)
+      .slice()
+      .sort((a, b) => (a.sequence || 0) - (b.sequence || 0));
+  }, [stops]);
+
+  // Calculate map center and initial zoom
+  const mapCenter = useMemo(() => calculateMapCenter(orderedStops), [orderedStops]);
+  const mapZoom = useMemo(() => {
+    if (!orderedStops.length) return 11;
+    const validStops = orderedStops.filter(s => s.latitude && s.longitude);
+    if (validStops.length < 2) return 15;
+    const lats = validStops.map(s => s.latitude);
+    const lngs = validStops.map(s => s.longitude);
+    const latSpan = Math.max(...lats) - Math.min(...lats);
+    const lngSpan = Math.max(...lngs) - Math.min(...lngs);
+    const maxSpan = Math.max(latSpan, lngSpan);
+    if (maxSpan > 0.5) return 11;
+    if (maxSpan > 0.2) return 12;
+    if (maxSpan > 0.1) return 13;
+    return 14;
+  }, [orderedStops]);
+
   const [selectedStop, setSelectedStop] = useState(null);
   const [autoFollow, setAutoFollow] = useState(true);
 
@@ -157,22 +195,28 @@ export default function RouteTrackerMap() {
 
   const routeCoordinates = useMemo(() =>
     orderedStops.map(stop => [stop.latitude, stop.longitude]),
-    []
+    [orderedStops]
   );
+
+  const routeName = routeData?.name || 'Mapusa ↔ Casarvarnem';
+  const totalStops = orderedStops.length;
 
   return (
     <section className="route-tracker-map">
-      <div className="map-header">
+      <div className="map-header" style={{ borderColor: routeColor }}>
         <div className="map-title-section">
           <span className="section-eyebrow">LIVE ROUTE TRACKER</span>
-          <h2>Mapusa ↔ Casarvarnem</h2>
+          <h2>{routeName}</h2>
           <p className="map-subtitle">
-            26 stops · {formatDistance(routeAnalysis.totalRouteDistance)} along road
+            {totalStops} stops · {formatDistance(routeAnalysis.totalRouteDistance)} along road
           </p>
         </div>
         <div className="tracking-status">
-          <span className={`status-indicator ${status.type}`}>
-            <span className="status-dot" />
+          <span className={`status-indicator ${status.type}`} style={{
+            background: status.type === 'live' ? routeColor + '20' : status.type === 'demo' ? routeColor + '20' : '#f0f5f2',
+            color: routeColor
+          }}>
+            <span className="status-dot" style={{ background: status.type === 'idle' ? '#78958a' : routeColor }} />
             {status.text}
           </span>
         </div>
@@ -194,10 +238,10 @@ export default function RouteTrackerMap() {
             maxZoom={20}
           />
 
-          {/* Route polyline strictly along highway */}
+          {/* Route polyline */}
           <Polyline
             positions={routeCoordinates}
-            color="#087f62"
+            color={routeColor}
             weight={5}
             opacity={0.85}
           />
@@ -209,7 +253,7 @@ export default function RouteTrackerMap() {
             return (
               <StopMarker
                 key={stop.id}
-                stop={stop}
+                stop={{ ...stop, totalStops }}
                 isPassed={isPassed}
                 isNext={isNext}
                 onClick={() => handleStopClick(stop)}
@@ -234,6 +278,7 @@ export default function RouteTrackerMap() {
           distance={nextStop ? distances.find(d => d.stopId === nextStop.id)?.formatted : ''}
           arrivingNow={arrivingNow}
           isActive={isLiveGps || isSimulating}
+          routeColor={routeColor}
         />
 
         {/* Controls Bar */}
@@ -242,6 +287,7 @@ export default function RouteTrackerMap() {
             className={`control-btn ${isLiveGps ? 'active' : ''}`}
             onClick={isLiveGps ? stopTracking : startLiveGps}
             disabled={isSimulating}
+            style={isLiveGps ? { background: routeColor, borderColor: routeColor, color: 'white' } : {}}
           >
             <Locate size={16} />
             <span>{isLiveGps ? 'Stop Live GPS' : 'Enable Live GPS'}</span>
@@ -251,6 +297,7 @@ export default function RouteTrackerMap() {
             className={`control-btn ${isSimulating ? 'active' : ''}`}
             onClick={isSimulating ? stopTracking : startSimulation}
             disabled={isLiveGps}
+            style={isSimulating ? { background: routeColor, borderColor: routeColor, color: 'white' } : {}}
           >
             {isSimulating ? <Square size={16} /> : <Play size={16} />}
             <span>{isSimulating ? 'Stop Demo' : 'Simulate Trip'}</span>
@@ -261,6 +308,7 @@ export default function RouteTrackerMap() {
               className={`control-btn auto-follow-btn ${autoFollow ? 'active' : ''}`}
               onClick={() => setAutoFollow(prev => !prev)}
               title={autoFollow ? 'Auto-follow is ON (click to freeze view)' : 'Auto-follow is OFF (click to follow bus)'}
+              style={autoFollow ? { background: routeColor, borderColor: routeColor, color: 'white' } : {}}
             >
               <Crosshair size={16} />
               <span>{autoFollow ? 'Auto-pan: ON' : 'Auto-pan: OFF'}</span>
@@ -286,7 +334,7 @@ export default function RouteTrackerMap() {
           </div>
           <div className="panel-content">
             <h4>{selectedStop.name}</h4>
-            <p className="sequence">Stop #{selectedStop.sequence} of 26</p>
+            <p className="sequence">Stop #{selectedStop.sequence} of {totalStops}</p>
             {selectedStop.landmarks?.length ? (
               <div className="landmarks">
                 <MapPin size={14} />
@@ -301,21 +349,21 @@ export default function RouteTrackerMap() {
       )}
 
       {/* Legend */}
-      <div className="map-legend">
+      <div className="map-legend" style={{ borderColor: routeColor }}>
         <div className="legend-item">
-          <div className="legend-color passed" />
+          <div className="legend-color passed" style={{ borderColor: routeColor }} />
           <span>Passed stops</span>
         </div>
         <div className="legend-item">
-          <div className="legend-color next" />
+          <div className="legend-color next" style={{ background: routeColor, borderColor: 'white', boxShadow: `0 0 4px ${routeColor}` }} />
           <span>Next stop</span>
         </div>
         <div className="legend-item">
-          <div className="legend-color upcoming" />
+          <div className="legend-color upcoming" style={{ borderColor: routeColor }} />
           <span>Upcoming stops</span>
         </div>
         <div className="legend-item">
-          <div className="legend-beacon" />
+          <div className="legend-beacon" style={{ background: routeColor, boxShadow: `0 0 6px ${routeColor}` }} />
           <span>Your / Bus position</span>
         </div>
       </div>

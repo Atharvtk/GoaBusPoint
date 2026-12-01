@@ -2,6 +2,8 @@ import { useEffect, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, X, ArrowUpRight, MapPin } from 'lucide-react';
 import { searchStopsApi } from '../services/api';
+import { stops } from '../data/stops';
+import { searchBambolimStops, allBambolimStops } from '../data/bambolimRoutes';
 
 export default function StopSearch({ initialQuery = '' }) {
   const [query, setQuery] = useState(initialQuery);
@@ -20,10 +22,27 @@ export default function StopSearch({ initialQuery = '' }) {
     const timer = setTimeout(async () => {
       setLoading(true);
       try {
-        const data = await searchStopsApi(query);
-        setResults(data);
+        // Search both Mapusa route (via API) and Bambolim routes (local)
+        const [apiResults, bambolimResults] = await Promise.all([
+          searchStopsApi(query),
+          Promise.resolve(searchBambolimStops(query))
+        ]);
+
+        // Combine and deduplicate by ID
+        const combined = [...apiResults];
+        for (const bStop of bambolimResults) {
+          if (!combined.some(s => s.id === bStop.id)) {
+            combined.push(bStop);
+          }
+        }
+        setResults(combined);
       } catch (e) {
         console.error('Search failed:', e);
+        // Fallback to local search
+        const localResults = stops
+          .filter(s => [s.name, ...(s.aliases || [])].some(v => v.toLowerCase().includes(query.toLowerCase())))
+          .concat(searchBambolimStops(query));
+        setResults(localResults);
       } finally {
         setLoading(false);
       }
@@ -54,7 +73,7 @@ export default function StopSearch({ initialQuery = '' }) {
           id="local-search"
           value={query}
           onChange={e => setQuery(e.target.value)}
-          placeholder="e.g. Mopa, Purva, Colvale junction"
+          placeholder="e.g. Mopa, Purva, Colvale junction, Bambolim, GMC, Miramar"
           autoComplete="off"
         />
         <button
@@ -87,7 +106,7 @@ export default function StopSearch({ initialQuery = '' }) {
                 <span className="result-copy">
                   <strong>{stop.name}</strong>
                   <small>
-                    Stop {stop.id} of 26
+                    {stop.id <= 26 ? 'Stop ' + stop.id + ' of 26 (Mapusa)' : 'Stop ' + stop.id + ' (Bambolim)'}
                     {stop.coordinate_status === 'field_verified' && ' · verified'}
                   </small>
                 </span>
